@@ -203,32 +203,52 @@ function renderUniverseLibrary(query=''){
   section.appendChild(grid);universeTopics.appendChild(section);
  });
 }
+let universeImageRequest=0;
 function openUniverseArticle(id){
  const topic=universeFlat.find(t=>t.id===id);if(!topic)return;
+ const requestId=++universeImageRequest;
  $('universeArticleCategory').textContent=UNIVERSE_LIBRARY.find(g=>g.topics.some(t=>t.id===id))?.category||'ENCICLOPÉDIA QZ COSMOS';
  $('universeArticleTitle').textContent=topic.title;$('universeArticleLead').textContent=topic.lead;
  const body=$('universeArticleBody');body.innerHTML='';
  topic.sections.forEach(([heading,paragraph])=>{const section=document.createElement('section');const h=document.createElement('h3');h.textContent=heading;const p=document.createElement('p');p.textContent=paragraph;section.append(h,p);body.appendChild(section);});
  const facts=$('universeArticleFacts');facts.innerHTML='';topic.facts.forEach(f=>{const item=document.createElement('div');item.className='universe-fact';item.textContent=f;facts.appendChild(item);});
- $('universeDialogImage').hidden=true;$('universeImageFallback').hidden=false;$('universePlanetPair').hidden=true;$('universePlanetPair').innerHTML='';$('universeImageCredit').textContent='BUSCANDO IMAGENS NO ACERVO NASA…';
+ const image=$('universeDialogImage'),fallback=$('universeImageFallback'),pair=$('universePlanetPair');
+ image.hidden=true;image.removeAttribute('src');image.onload=null;image.onerror=null;
+ fallback.hidden=false;pair.hidden=true;pair.innerHTML='';pair.className='universe-planet-pair';
+ $('universeImageCredit').textContent='PREPARANDO IMAGEM…';
  $('universePrev').disabled=universeFlat.indexOf(topic)===0;$('universeNext').disabled=universeFlat.indexOf(topic)===universeFlat.length-1;
  if(!universeDialog.open)universeDialog.showModal();
- const image=$('universeDialogImage'),fallback=$('universeImageFallback'),pair=$('universePlanetPair');
- const planetPair=topic.id==='gas-giants'?[['Júpiter','Jupiter planet NASA'],['Saturno','Saturn planet NASA']]:topic.id==='ice-giants'?[['Urano','Uranus planet NASA'],['Netuno','Neptune planet NASA']]:null;
- if(planetPair){
+ const galleries={
+  'gas-giants':[{name:'Júpiter',kind:'jupiter'},{name:'Saturno',kind:'saturn'}],
+  'ice-giants':[{name:'Urano',kind:'uranus'},{name:'Netuno',kind:'neptune'}],
+  'dwarf-planets':[{name:'Ceres',kind:'ceres'},{name:'Plutão',kind:'pluto'},{name:'Haumea',kind:'haumea'},{name:'Makemake',kind:'makemake'},{name:'Éris',kind:'eris'}]
+ };
+ const gallery=galleries[topic.id];
+ if(gallery){
   fallback.hidden=true;pair.hidden=false;
-  Promise.all(planetPair.map(async([name,query])=>{
+  if(topic.id==='dwarf-planets')pair.classList.add('universe-dwarf-gallery');
+  gallery.forEach(planet=>{
    const figure=document.createElement('figure');figure.className='universe-planet-figure';
-   const img=document.createElement('img');img.alt=name;img.loading='eager';
-   const caption=document.createElement('figcaption');caption.textContent=name;figure.append(img,caption);pair.append(figure);
-   try{const response=await fetch('https://images-api.nasa.gov/search?q='+encodeURIComponent(query)+'&media_type=image&page_size=12');if(!response.ok)throw new Error('NASA search failed');const data=await response.json();const item=data.collection?.items?.find(x=>x.links?.some(l=>l.rel==='preview'&&l.href));const url=item?.links?.find(l=>l.rel==='preview')?.href;if(!url)throw new Error('No preview');img.src=url;return true;}catch(e){figure.classList.add('is-unavailable');img.remove();caption.textContent=name+' · imagem indisponível';return false;}
-  })).then(results=>{$('universeImageCredit').textContent=results.every(Boolean)?'ACERVO NASA · REPRESENTAÇÕES INDIVIDUAIS DOS PLANETAS':'ACERVO NASA · ALGUMAS IMAGENS NÃO CARREGARAM';});
- }else{
-  fetch('https://images-api.nasa.gov/search?q='+encodeURIComponent(topic.search)+'&media_type=image&page_size=8')
-   .then(r=>{if(!r.ok)throw new Error('NASA image search unavailable');return r.json();})
-   .then(data=>{const item=data.collection?.items?.find(x=>x.links?.some(l=>l.rel==='preview'&&l.href));const url=item?.links?.find(l=>l.rel==='preview')?.href;if(!url)throw new Error('No NASA image');image.onload=()=>{image.hidden=false;fallback.hidden=true;};image.onerror=()=>{image.hidden=true;fallback.hidden=false;$('universeImageCredit').textContent='IMAGEM INDISPONÍVEL';};image.src=url;$('universeImageCredit').textContent='ACERVO NASA · '+(item.data?.[0]?.title||'IMAGEM ASTRONÔMICA');})
-   .catch(()=>{$('universeImageCredit').textContent='ILUSTRAÇÃO INDISPONÍVEL · QZ COSMOS';});
+   const orb=document.createElement('div');orb.className='universe-planet-orb '+planet.kind;orb.setAttribute('role','img');orb.setAttribute('aria-label','Representação ilustrativa de '+planet.name);
+   const caption=document.createElement('figcaption');caption.textContent=planet.name;
+   figure.append(orb,caption);pair.append(figure);
+  });
+  $('universeImageCredit').textContent='ILUSTRAÇÕES ESQUEMÁTICAS · QZ COSMOS';
+  return;
  }
+ fetch('https://images-api.nasa.gov/search?q='+encodeURIComponent(topic.search)+'&media_type=image&page_size=12')
+  .then(r=>{if(!r.ok)throw new Error('NASA image search unavailable');return r.json();})
+  .then(data=>{
+   if(requestId!==universeImageRequest)return;
+   const items=data.collection?.items||[];
+   const item=items.find(x=>x.links?.some(l=>l.rel==='preview'&&l.href)&&x.data?.[0]?.media_type==='image');
+   const url=item?.links?.find(l=>l.rel==='preview'&&l.href)?.href;
+   if(!url)throw new Error('No NASA image');
+   image.onload=()=>{if(requestId!==universeImageRequest)return;image.hidden=false;fallback.hidden=true;};
+   image.onerror=()=>{if(requestId!==universeImageRequest)return;image.hidden=true;fallback.hidden=false;$('universeImageCredit').textContent='IMAGEM INDISPONÍVEL';};
+   image.src=url;$('universeImageCredit').textContent='ACERVO NASA · '+(item.data?.[0]?.title||'IMAGEM ASTRONÔMICA');
+  })
+  .catch(()=>{if(requestId!==universeImageRequest)return;$('universeImageCredit').textContent='IMAGEM DO ACERVO INDISPONÍVEL';});
 }
 $('universeClose')?.addEventListener('click',()=>universeDialog.close());
 universeDialog?.addEventListener('click',e=>{if(e.target===universeDialog)universeDialog.close();});
