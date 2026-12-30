@@ -210,14 +210,25 @@ function openUniverseArticle(id){
  const body=$('universeArticleBody');body.innerHTML='';
  topic.sections.forEach(([heading,paragraph])=>{const section=document.createElement('section');const h=document.createElement('h3');h.textContent=heading;const p=document.createElement('p');p.textContent=paragraph;section.append(h,p);body.appendChild(section);});
  const facts=$('universeArticleFacts');facts.innerHTML='';topic.facts.forEach(f=>{const item=document.createElement('div');item.className='universe-fact';item.textContent=f;facts.appendChild(item);});
- $('universeDialogImage').hidden=true;$('universeImageFallback').hidden=false;$('universeImageCredit').textContent='BUSCANDO IMAGEM NO ACERVO NASA…';
+ $('universeDialogImage').hidden=true;$('universeImageFallback').hidden=false;$('universePlanetPair').hidden=true;$('universePlanetPair').innerHTML='';$('universeImageCredit').textContent='BUSCANDO IMAGENS NO ACERVO NASA…';
  $('universePrev').disabled=universeFlat.indexOf(topic)===0;$('universeNext').disabled=universeFlat.indexOf(topic)===universeFlat.length-1;
  if(!universeDialog.open)universeDialog.showModal();
- const image=$('universeDialogImage'),fallback=$('universeImageFallback');
- fetch('https://images-api.nasa.gov/search?q='+encodeURIComponent(topic.search)+'&media_type=image&page_size=8')
-  .then(r=>{if(!r.ok)throw new Error('NASA image search unavailable');return r.json();})
-  .then(data=>{const item=data.collection?.items?.find(x=>x.links?.some(l=>l.rel==='preview'&&l.href));const url=item?.links?.find(l=>l.rel==='preview')?.href;if(!url)throw new Error('No NASA image');image.onload=()=>{image.hidden=false;fallback.hidden=true;};image.onerror=()=>{image.hidden=true;fallback.hidden=false;$('universeImageCredit').textContent='IMAGEM INDISPONÍVEL';};image.src=url;$('universeImageCredit').textContent='ACERVO NASA · '+(item.data?.[0]?.title||'IMAGEM ASTRONÔMICA');})
-  .catch(()=>{$('universeImageCredit').textContent='ILUSTRAÇÃO INDISPONÍVEL · QZ COSMOS';});
+ const image=$('universeDialogImage'),fallback=$('universeImageFallback'),pair=$('universePlanetPair');
+ const planetPair=topic.id==='gas-giants'?[['Júpiter','Jupiter planet NASA'],['Saturno','Saturn planet NASA']]:topic.id==='ice-giants'?[['Urano','Uranus planet NASA'],['Netuno','Neptune planet NASA']]:null;
+ if(planetPair){
+  fallback.hidden=true;pair.hidden=false;
+  Promise.all(planetPair.map(async([name,query])=>{
+   const figure=document.createElement('figure');figure.className='universe-planet-figure';
+   const img=document.createElement('img');img.alt=name;img.loading='eager';
+   const caption=document.createElement('figcaption');caption.textContent=name;figure.append(img,caption);pair.append(figure);
+   try{const response=await fetch('https://images-api.nasa.gov/search?q='+encodeURIComponent(query)+'&media_type=image&page_size=12');if(!response.ok)throw new Error('NASA search failed');const data=await response.json();const item=data.collection?.items?.find(x=>x.links?.some(l=>l.rel==='preview'&&l.href));const url=item?.links?.find(l=>l.rel==='preview')?.href;if(!url)throw new Error('No preview');img.src=url;return true;}catch(e){figure.classList.add('is-unavailable');img.remove();caption.textContent=name+' · imagem indisponível';return false;}
+  })).then(results=>{$('universeImageCredit').textContent=results.every(Boolean)?'ACERVO NASA · REPRESENTAÇÕES INDIVIDUAIS DOS PLANETAS':'ACERVO NASA · ALGUMAS IMAGENS NÃO CARREGARAM';});
+ }else{
+  fetch('https://images-api.nasa.gov/search?q='+encodeURIComponent(topic.search)+'&media_type=image&page_size=8')
+   .then(r=>{if(!r.ok)throw new Error('NASA image search unavailable');return r.json();})
+   .then(data=>{const item=data.collection?.items?.find(x=>x.links?.some(l=>l.rel==='preview'&&l.href));const url=item?.links?.find(l=>l.rel==='preview')?.href;if(!url)throw new Error('No NASA image');image.onload=()=>{image.hidden=false;fallback.hidden=true;};image.onerror=()=>{image.hidden=true;fallback.hidden=false;$('universeImageCredit').textContent='IMAGEM INDISPONÍVEL';};image.src=url;$('universeImageCredit').textContent='ACERVO NASA · '+(item.data?.[0]?.title||'IMAGEM ASTRONÔMICA');})
+   .catch(()=>{$('universeImageCredit').textContent='ILUSTRAÇÃO INDISPONÍVEL · QZ COSMOS';});
+ }
 }
 $('universeClose')?.addEventListener('click',()=>universeDialog.close());
 universeDialog?.addEventListener('click',e=>{if(e.target===universeDialog)universeDialog.close();});
