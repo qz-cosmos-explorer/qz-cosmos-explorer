@@ -82,3 +82,26 @@ body{background:#08090d}.stars{opacity:.12;background-image:radial-gradient(1px 
 .universe-planet-figure figcaption{margin-top:10px;color:#f2d99a;font-size:.9rem;letter-spacing:.16em;text-transform:uppercase}
 .universe-planet-figure.is-unavailable{min-height:150px;display:grid;place-content:center;border:1px solid rgba(255,255,255,.12);border-radius:14px;color:#aaa}
 @media(max-width:520px){.universe-planet-pair{gap:8px;padding:22px 12px 28px}.universe-planet-figure img{height:clamp(125px,37vw,190px)}.universe-planet-figure figcaption{font-size:.75rem;letter-spacing:.1em}}
+
+
+/* Ilustrações próprias e consistentes para as famílias de planetas */
+.universe-planet-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,34px);width:min(100%,760px);margin:0 auto;padding:30px 22px 34px;align-items:center}
+.universe-planet-figure{margin:0;min-width:0;text-align:center}
+.universe-planet-orb{position:relative;width:clamp(118px,22vw,220px);aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:visible;isolation:isolate;box-shadow:inset -22px -16px 30px rgba(0,0,0,.48),inset 9px 7px 18px rgba(255,255,255,.2),0 12px 30px rgba(0,0,0,.4)}
+.universe-planet-orb.jupiter{background:repeating-linear-gradient(0deg,#a65f3e 0 10%,#e2b985 10% 18%,#8d4b35 18% 25%,#d7a779 25% 34%,#f0d4a5 34% 42%,#9e563c 42% 51%);background-size:100% 100%}
+.universe-planet-orb.jupiter:after{content:"";position:absolute;width:24%;height:14%;right:19%;top:54%;border-radius:50%;background:#b65b43;box-shadow:inset -4px -3px 5px #703c32}
+.universe-planet-orb.saturn{background:repeating-linear-gradient(0deg,#b18a54 0 12%,#e5d0a0 12% 20%,#92734f 20% 27%,#d7bd88 27% 39%,#a98451 39% 50%)}
+.universe-planet-orb.saturn:before{content:"";position:absolute;z-index:-1;width:160%;height:42%;left:-30%;top:29%;border:12px solid rgba(208,184,137,.9);border-left-color:rgba(145,119,82,.8);border-right-color:rgba(235,216,177,.85);border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 10px rgba(0,0,0,.35)}
+.universe-planet-orb.uranus{background:radial-gradient(circle at 32% 27%,#d4fbf4 0,#91d8d8 36%,#4a9ea9 72%,#286878 100%)}
+.universe-planet-orb.neptune{background:radial-gradient(circle at 32% 25%,#8bb9ff 0,#356ed0 42%,#173b91 78%,#10245c 100%)}
+.universe-planet-orb.neptune:after{content:"";position:absolute;left:20%;top:58%;width:60%;height:8%;border-radius:50%;background:rgba(20,35,85,.45);transform:rotate(-12deg)}
+.universe-planet-orb.ceres{width:clamp(76px,12vw,116px);background:radial-gradient(circle at 32% 26%,#c9c7bd,#77766f 62%,#3d3d3b)}
+.universe-planet-orb.pluto{width:clamp(76px,12vw,116px);background:radial-gradient(circle at 32% 25%,#e9c9a4,#b27c5b 52%,#654b43)}
+.universe-planet-orb.pluto:after{content:"";position:absolute;left:24%;top:24%;width:48%;height:44%;border-radius:50%;background:rgba(241,222,187,.75);filter:blur(3px)}
+.universe-planet-orb.haumea{width:clamp(76px,12vw,116px);border-radius:42%;transform:scaleY(.68) rotate(-12deg);background:radial-gradient(circle at 32% 25%,#eee5d8,#aaa39a 62%,#68615a)}
+.universe-planet-orb.makemake{width:clamp(76px,12vw,116px);background:radial-gradient(circle at 32% 25%,#e9b18b,#a65c3d 62%,#633b31)}
+.universe-planet-orb.eris{width:clamp(76px,12vw,116px);background:radial-gradient(circle at 32% 25%,#f4eee4,#b9b7b2 62%,#6f747a)}
+.universe-planet-figure figcaption{margin-top:16px;color:#f2d99a;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase}
+.universe-dwarf-gallery{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:26px 14px 32px;width:100%}
+.universe-dwarf-gallery .universe-planet-figure figcaption{font-size:clamp(.55rem,1.5vw,.76rem);letter-spacing:.04em;margin-top:12px}
+@media(max-width:520px){.universe-planet-pair{gap:8px;padding:24px 12px 28px}.universe-planet-orb{width:clamp(112px,35vw,170px)}.universe-planet-figure figcaption{font-size:.76rem;letter-spacing:.1em}.universe-dwarf-gallery{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.universe-dwarf-gallery .universe-planet-orb{width:clamp(64px,19vw,92px)}}
