@@ -91,7 +91,7 @@ body{background:#08090d}.stars{opacity:.12;background-image:radial-gradient(1px 
 .universe-planet-orb.jupiter{background:repeating-linear-gradient(0deg,#a65f3e 0 10%,#e2b985 10% 18%,#8d4b35 18% 25%,#d7a779 25% 34%,#f0d4a5 34% 42%,#9e563c 42% 51%);background-size:100% 100%}
 .universe-planet-orb.jupiter:after{content:"";position:absolute;width:24%;height:14%;right:19%;top:54%;border-radius:50%;background:#b65b43;box-shadow:inset -4px -3px 5px #703c32}
 .universe-planet-orb.saturn{background:repeating-linear-gradient(0deg,#b18a54 0 12%,#e5d0a0 12% 20%,#92734f 20% 27%,#d7bd88 27% 39%,#a98451 39% 50%)}
-.universe-planet-orb.saturn:before{content:"";position:absolute;z-index:-1;width:160%;height:42%;left:-30%;top:29%;border:12px solid rgba(208,184,137,.9);border-left-color:rgba(145,119,82,.8);border-right-color:rgba(235,216,177,.85);border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 10px rgba(0,0,0,.35)}
+.universe-planet-orb.saturn:before{content:"";position:absolute;z-index:1;width:160%;height:42%;left:-30%;top:29%;border:12px solid rgba(208,184,137,.9);border-left-color:rgba(145,119,82,.8);border-right-color:rgba(235,216,177,.85);border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 10px rgba(0,0,0,.35)}
 .universe-planet-orb.uranus{background:radial-gradient(circle at 32% 27%,#d4fbf4 0,#91d8d8 36%,#4a9ea9 72%,#286878 100%)}
 .universe-planet-orb.neptune{background:radial-gradient(circle at 32% 25%,#8bb9ff 0,#356ed0 42%,#173b91 78%,#10245c 100%)}
 .universe-planet-orb.neptune:after{content:"";position:absolute;left:20%;top:58%;width:60%;height:8%;border-radius:50%;background:rgba(20,35,85,.45);transform:rotate(-12deg)}
