@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08090d"><meta name="description" content="QZ Cosmos Explorer — O infinito começa com um olhar.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="stylesheet" href="styles.css">
+  <title>QZ Cosmos Explorer</title>
+</head>
+<body>
+  <div class="stars"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="QZ Cosmos Explorer início"><img class="brand-logo" src="assets/qz-cosmos-logo.png" alt="Logo QZ Cosmos"><span><b>QZ COSMOS</b><small>EXPLORER</small></span></a>
+    <button id="installBtn" class="install-btn" hidden>＋ Instalar</button>
+  </header>
+  <main id="app">
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="eyebrow"><span class="pulse"></span> QZ COSMOS APRESENTA</div>
+        <img class="hero-logo" src="assets/qz-cosmos-logo-sem-fundo.webp" width="937" height="804" alt="QZ Cosmos — O infinito começa com um olhar">
+        <h1>O infinito começa<br>com um <em>olhar.</em></h1>
+        <p>Ciência, observação e descobertas para quem nunca deixou de olhar para o céu.</p>
+        <a class="primary" href="#sky">EXPLORAR O CÉU <span>↗</span></a>
+        
+      </div>
+      <div class="section-head"><div><span class="eyebrow">AGORA NO COSMOS</span><h2>Portais de exploração</h2></div></div>
+      <div class="feature-grid">
+        <a class="feature-card purple" href="#sky"><span class="feature-icon">◒</span><b>Condições do céu</b><small>Previsão para observar</small><span class="card-arrow">↗</span></a>
+        <a class="feature-card blue" href="#space"><span class="feature-icon">◎</span><b>Sistema Solar 3D</b><small>Explore mundos e sondas</small><span class="card-arrow">↗</span></a>
+        <a class="feature-card gold" href="#gallery"><span class="feature-icon">✧</span><b>Galeria cósmica</b><small>Imagens astronômicas</small><span class="card-arrow">↗</span></a>
+        <a class="feature-card pink" href="#astro"><span class="feature-icon">⌖</span><b>AstroTour</b><small>Experiências QZ Cosmos</small><span class="card-arrow">↗</span></a>
+      </div>
+      <section class="apod-panel">
+        <div class="section-head"><div><span class="eyebrow">NASA · ASTRONOMY PICTURE OF THE DAY</span><h2>Universo em destaque</h2></div><span class="live-tag">NASA</span></div>
+        <div id="apodHome" class="apod-home"><div class="skeleton"></div><p>Carregando imagem astronômica…</p></div>
+      </section>
+      <div class="social-strip"><div><span class="eyebrow">ACOMPANHE A JORNADA</span><b>@qzcosmos</b><small>Astronomia, ciência e descobertas.</small></div><a class="outline" href="https://www.instagram.com/qzcosmos/" target="_blank" rel="noopener">ABRIR INSTAGRAM ↗</a></div>
+    </section>
+
+    <section id="sky" class="page">
+      <div class="page-title"><span class="eyebrow">OBSERVAÇÃO ASTRONÔMICA</span><h1>Como está o <em>céu?</em></h1><p>Consulte as condições meteorológicas da sua cidade e descubra se vale preparar o telescópio.</p></div>
+      <div class="search-box"><input id="cityInput" placeholder="Digite uma cidade (ex.: Jaú, SP)" aria-label="Cidade"><button id="citySearch">BUSCAR</button></div>
+      <p id="weatherStatus" class="muted">Busque uma cidade para consultar a previsão.</p>
+      <div id="weatherResult" class="weather-result" hidden>
+        <div class="weather-main"><div><span class="eyebrow">CONDIÇÃO ATUAL</span><h2 id="weatherCity">—</h2><p id="weatherDesc">—</p></div><div class="temperature"><span id="weatherIcon">☁</span><b id="temperature">--°</b></div></div>
+        <div class="score-wrap"><div><span class="eyebrow">POTENCIAL DE OBSERVAÇÃO</span><b id="scoreText">--/100</b></div><div class="score-track"><i id="scoreBar"></i></div><p id="scoreAdvice" class="muted"></p></div>
+        <div class="metric-grid">
+          <div class="metric"><small>Nuvens</small><b id="clouds">--%</b></div><div class="metric"><small>Umidade</small><b id="humidity">--%</b></div>
+          <div class="metric"><small>Vento</small><b id="wind">-- km/h</b></div><div class="metric"><small>Chuva</small><b id="rain">-- mm</b></div>
+        </div>
+        <h3>Próximas horas</h3><div id="hourly" class="hourly"></div>
+        <p class="disclaimer">Estimativa orientativa baseada em previsão meteorológica. Não mede transparência atmosférica, poluição luminosa ou turbulência local. Confira o céu presencialmente.</p>
+      </div>
+    </section>
+
+    <section id="space" class="page">
+      <div class="page-title"><span class="eyebrow">MISSÕES & SIMULAÇÕES</span><h1>Explore o <em>espaço.</em></h1><p>Entre em experiências interativas e acompanhe exploradores robóticos.</p></div>
+      <a class="mission-card" href="https://eyes.nasa.gov/apps/solar-system/#/home" target="_blank" rel="noopener"><div class="mission-art solar">☉</div><div><span class="eyebrow">NASA EYES</span><h2>Sistema Solar 3D</h2><p>Viaje entre planetas, luas e missões. Explore o passado, presente e futuro.</p><b>INICIAR EXPLORAÇÃO ↗</b></div></a>
+      <a class="mission-card" href="https://eyes.nasa.gov/apps/solar-system/#sc_voyager_1" target="_blank" rel="noopener"><div class="mission-art voyager">⌁</div><div><span class="eyebrow">MISSÃO INTERESTELAR</span><h2>Voyager 1</h2><p>Acompanhe a sonda que viaja para além da heliosfera.</p><b>ACOMPANHAR VOYAGER 1 ↗</b></div></a>
+      <div class="mini-grid">
+        <a class="mini-card" href="https://eyes.nasa.gov/apps/asteroids/" target="_blank" rel="noopener"><span>☄</span><b>Eyes on Asteroids</b><small>Asteroides próximos da Terra</small><i>↗</i></a>
+        <a class="mini-card" href="https://eyes.nasa.gov/apps/earth/" target="_blank" rel="noopener"><span>🌎</span><b>Eyes on Earth</b><small>Nosso planeta em 3D</small><i>↗</i></a>
+        <a class="mini-card" href="https://eyes.nasa.gov/apps/exo/" target="_blank" rel="noopener"><span>✦</span><b>Eyes on Exoplanets</b><small>Mundos além do Sistema Solar</small><i>↗</i></a>
+        <a class="mini-card" href="https://www.nasa.gov/interactives/" target="_blank" rel="noopener"><span>⌘</span><b>Mais experiências NASA</b><small>Outros simuladores interativos</small><i>↗</i></a>
+      </div>
+      <p class="disclaimer">As experiências são serviços oficiais externos da NASA e podem abrir em uma nova aba, dependendo do navegador e do dispositivo.</p>
+    </section>
+
+    <section id="gallery" class="page">
+      <div class="page-title"><span class="eyebrow">ARQUIVO DO UNIVERSO</span><h1>Galeria <em>cósmica.</em></h1><p>Uma janela diária para nebulosas, galáxias, planetas e muito mais.</p></div>
+      <div class="gallery-tabs"><button class="tab active" data-tab="qz">QZ COSMOS</button><button class="tab" data-tab="nasa">FOTOS DA NASA</button></div>
+      <div id="qzGallery">
+        <p class="photo-intro">O céu pelas lentes do QZ Cosmos: Lua, planetas e noites de observação. Toque em uma foto para ampliar.</p>
+        <div class="photo-grid">
+        <a class="photo" href="assets/galeria/eclipse-lunar.webp"><img src="assets/galeria/eclipse-lunar-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Lua avermelhada durante um eclipse, com a borda superior ainda iluminada pelo Sol"><span class="photo-caption"><b>Eclipse lunar</b></span></a>
+        <a class="photo" href="assets/galeria/via-lactea.webp"><img src="assets/galeria/via-lactea-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Faixa da Via Láctea com nuvens avermelhadas em um céu cheio de estrelas"><span class="photo-caption"><b>Via Láctea</b></span></a>
+        <a class="photo" href="assets/galeria/observacao-com-laser.webp"><img src="assets/galeria/observacao-com-laser-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Pessoa de costas ao lado de um telescópio aponta um laser verde para o céu estrelado"><span class="photo-caption"><b>Noite de observação</b></span></a>
+        <a class="photo" href="assets/galeria/saturno.webp"><img src="assets/galeria/saturno-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Planeta Saturno com seus anéis inclinados sobre o fundo preto do espaço"><span class="photo-caption"><b>Saturno</b><small>16 nov 2026</small></span></a>
+        <a class="photo" href="assets/galeria/lua-cheia-dezembro.webp"><img src="assets/galeria/lua-cheia-dezembro-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Lua cheia em detalhe, com mares escuros e raios claros partindo das crateras"><span class="photo-caption"><b>Lua cheia</b><small>24 dez 2026</small></span></a>
+        <a class="photo" href="assets/galeria/lua-e-telescopio.webp"><img src="assets/galeria/lua-e-telescopio-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Foto em preto e branco da Lua crescente acima de um telescópio visto de baixo"><span class="photo-caption"><b>Lua crescente e telescópio</b></span></a>
+        <a class="photo" href="assets/galeria/luz-cinerea.webp"><img src="assets/galeria/luz-cinerea-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Lua crescente fina com o lado escuro levemente iluminado e um ponto brilhante à esquerda"><span class="photo-caption"><b>Luz cinérea</b><small>17 jun 2026</small></span></a>
+        <a class="photo" href="assets/galeria/alpes-e-apeninos.webp"><img src="assets/galeria/alpes-e-apeninos-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Cadeias de montanhas e crateras da Lua com sombras longas junto à linha entre o dia e a noite"><span class="photo-caption"><b>Alpes e Apeninos lunares</b><small>17 nov 2026</small></span></a>
+        <a class="photo" href="assets/galeria/quarto-crescente.webp"><img src="assets/galeria/quarto-crescente-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Lua com a metade direita iluminada e crateras em relevo ao longo do terminador"><span class="photo-caption"><b>Quarto crescente</b></span></a>
+        <a class="photo" href="assets/galeria/crateras-do-sul.webp"><img src="assets/galeria/crateras-do-sul-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Região sul da Lua coberta de crateras, com a borda lunar contra o céu preto"><span class="photo-caption"><b>Crateras do sul lunar</b><small>17 nov 2026</small></span></a>
+        <a class="photo" href="assets/galeria/montes-apeninos.webp"><img src="assets/galeria/montes-apeninos-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Cordilheira lunar atravessando a imagem até uma cratera profunda"><span class="photo-caption"><b>Montes Apeninos</b><small>19 out 2026</small></span></a>
+        <a class="photo" href="assets/galeria/lua-gibosa-outubro.webp"><img src="assets/galeria/lua-gibosa-outubro-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Lua gibosa com crateras destacadas na borda da sombra, sobre fundo preto"><span class="photo-caption"><b>Lua gibosa</b><small>20 out 2026</small></span></a>
+        <a class="photo" href="assets/galeria/vale-dos-alpes.webp"><img src="assets/galeria/vale-dos-alpes-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Close da superfície lunar com crateras, montanhas e uma planície escura"><span class="photo-caption"><b>Crateras e montanhas lunares</b><small>16 nov 2026</small></span></a>
+        <a class="photo" href="assets/galeria/mar-da-serenidade.webp"><img src="assets/galeria/mar-da-serenidade-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Planície escura e arredondada na Lua, cercada por montanhas e crateras"><span class="photo-caption"><b>Mar da Serenidade</b><small>17 nov 2026</small></span></a>
+        <a class="photo" href="assets/galeria/lua-crescente-outubro.webp"><img src="assets/galeria/lua-crescente-outubro-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Lua crescente com a parte não iluminada ainda visível, sobre fundo preto"><span class="photo-caption"><b>Lua crescente</b><small>17 out 2026</small></span></a>
+        <a class="photo" href="assets/galeria/lua-gibosa-novembro.webp"><img src="assets/galeria/lua-gibosa-novembro-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Lua quase cheia com sombra à esquerda e crateras em relevo ao sul"><span class="photo-caption"><b>Lua gibosa crescente</b><small>19 nov 2026</small></span></a>
+        <a class="photo" href="assets/galeria/terminador-lunar.webp"><img src="assets/galeria/terminador-lunar-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Close da Lua com crateras surgindo na passagem entre a sombra e a luz"><span class="photo-caption"><b>Terminador lunar</b><small>17 nov 2026</small></span></a>
+        <a class="photo" href="assets/galeria/lua-cheia-novembro.webp"><img src="assets/galeria/lua-cheia-novembro-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Lua cheia em tons de cinza com raios claros saindo de uma cratera ao sul"><span class="photo-caption"><b>Lua cheia</b><small>23 nov 2026</small></span></a>
+        <a class="photo" href="assets/galeria/quarto-crescente-novembro.webp"><img src="assets/galeria/quarto-crescente-novembro-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Lua metade iluminada, com a parte escura discretamente visível à esquerda"><span class="photo-caption"><b>Quarto crescente</b><small>17 nov 2026</small></span></a>
+        <a class="photo" href="assets/galeria/lua-minguante.webp"><img src="assets/galeria/lua-minguante-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Lua quase cheia ao amanhecer, com a borda direita começando a escurecer"><span class="photo-caption"><b>Lua gibosa minguante</b><small>2 jul 2026</small></span></a>
+        </div>
+        <div class="photo-more"><a class="outline" href="https://www.instagram.com/qzcosmos/" target="_blank" rel="noopener">VER PUBLICAÇÕES NO INSTAGRAM ↗</a></div>
+      </div>
+      <div id="nasaGallery" hidden>
+        <p class="photo-intro">Imagens reais do espaço registradas por três telescópios da NASA. Toque em uma foto para ampliar e ver os créditos.</p>
+        <section class="scope" aria-labelledby="scope-webb">
+          <div class="scope-head"><h2 id="scope-webb">Telescópio James Webb</h2><p>Vê o universo em infravermelho e atravessa nuvens de poeira que escondem estrelas em formação.</p></div>
+          <div class="photo-grid">
+          <a class="photo" href="assets/nasa/webb-penhascos-cosmicos.webp" data-credit="NASA, ESA, CSA, STScI" data-source="https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/"><img src="assets/nasa/webb-penhascos-cosmicos-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Paredão alaranjado de gás e poeira na Nebulosa Carina sob um céu azul cheio de estrelas"><span class="photo-caption"><b>Penhascos Cósmicos</b><small>Publicada em jul 2022</small></span></a>
+          <a class="photo" href="assets/nasa/webb-pilares-da-criacao.webp" data-credit="NASA, ESA, CSA, STScI. Processamento: J. DePasquale, A. Koekemoer, A. Pagan (STScI)" data-source="https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/"><img src="assets/nasa/webb-pilares-da-criacao-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Colunas de gás e poeira em tons de cobre que se erguem diante de um fundo azul estrelado"><span class="photo-caption"><b>Pilares da Criação</b><small>Publicada em out 2022</small></span></a>
+          <a class="photo" href="assets/nasa/webb-nebulosa-do-anel-sul.webp" data-credit="NASA, ESA, CSA, STScI" data-source="https://science.nasa.gov/asset/webb/southern-ring-nebula-nircam-image/"><img src="assets/nasa/webb-nebulosa-do-anel-sul-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Bolha oval azulada cercada por camadas de gás alaranjado, com uma estrela brilhante no centro"><span class="photo-caption"><b>Nebulosa do Anel Sul</b><small>Publicada em jul 2022</small></span></a>
+          <a class="photo" href="assets/nasa/webb-quinteto-de-stephan.webp" data-credit="NASA, ESA, CSA, STScI" data-source="https://science.nasa.gov/asset/webb/stephans-quintet-nircam-and-miri-composite-image/"><img src="assets/nasa/webb-quinteto-de-stephan-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Grupo de cinco galáxias próximas entre si no céu, com regiões avermelhadas de formação de estrelas"><span class="photo-caption"><b>Quinteto de Stephan</b><small>Publicada em jul 2022</small></span></a>
+          <a class="photo" href="assets/nasa/webb-primeiro-campo-profundo.webp" data-credit="NASA, ESA, CSA, STScI" data-source="https://science.nasa.gov/asset/webb/webbs-first-deep-field-nircam-image/"><img src="assets/nasa/webb-primeiro-campo-profundo-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Milhares de galáxias distantes, algumas curvadas em arcos alaranjados, com estrelas de pontas brilhantes"><span class="photo-caption"><b>Primeiro campo profundo</b><small>Publicada em jul 2022</small></span></a>
+          <a class="photo" href="assets/nasa/webb-nebulosa-da-tarantula.webp" data-credit="NASA, ESA, CSA, STScI, Webb ERO Production Team" data-source="https://science.nasa.gov/asset/webb/tarantula-nebula-nircam-image/"><img src="assets/nasa/webb-nebulosa-da-tarantula-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Filamentos claros de gás em volta de um aglomerado de estrelas azuis, com nuvens avermelhadas ao redor"><span class="photo-caption"><b>Nebulosa da Tarântula</b><small>Publicada em set 2022</small></span></a>
+          </div>
+        </section>
+        <section class="scope" aria-labelledby="scope-roman">
+          <div class="scope-head"><h2 id="scope-roman">Telescópio Nancy Grace Roman</h2><p>O mais novo dos três. Estas são das primeiras imagens dele, apresentadas pela NASA em 7 de dezembro de 2026.</p></div>
+          <div class="photo-grid">
+          <a class="photo" href="assets/nasa/roman-complexo-de-carina.webp" data-credit="NASA, STScI, Caltech/IPAC. Processamento: J. DePasquale, A. Pagan, D. Fadda (STScI), R. Hurt (Caltech/IPAC), M. Rizzo (NASA-GSFC)" data-source="https://science.nasa.gov/asset/roman/carina-nebula-complex/"><img src="assets/nasa/roman-complexo-de-carina-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Bolha azulada de gás cercada por nuvens douradas e vermelhas e muitas estrelas"><span class="photo-caption"><b>Complexo da Nebulosa Carina</b><small>Publicada em dez 2026</small></span></a>
+          <a class="photo" href="assets/nasa/roman-nebulosa-de-orion.webp" data-credit="NASA, STScI, Caltech/IPAC. Processamento: J. DePasquale, A. Pagan, D. Fadda (STScI), R. Hurt (Caltech/IPAC), M. Rizzo (NASA-GSFC)" data-source="https://science.nasa.gov/asset/roman/orion-nebula/"><img src="assets/nasa/roman-nebulosa-de-orion-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Nuvens azuis, roxas e alaranjadas da Nebulosa de Órion em volta de um centro brilhante"><span class="photo-caption"><b>Nebulosa de Órion</b><small>Publicada em dez 2026</small></span></a>
+          <a class="photo" href="assets/nasa/roman-centro-da-via-lactea.webp" data-credit="NASA, STScI, Caltech/IPAC. Processamento: A. Pagan, J. DePasquale, D. Fadda (STScI), R. Hurt (Caltech/IPAC), M. Rizzo (NASA-GSFC)" data-source="https://science.nasa.gov/asset/roman/galactic-center/"><img src="assets/nasa/roman-centro-da-via-lactea-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Mar de estrelas na região central da Via Láctea, cortado por nuvens escuras de poeira"><span class="photo-caption"><b>Centro da Via Láctea</b><small>Publicada em dez 2026</small></span></a>
+          <a class="photo" href="assets/nasa/roman-galaxia-fornax-a.webp" data-credit="NASA, STScI, Caltech/IPAC. Processamento: A. Pagan, J. DePasquale, D. Fadda (STScI), R. Hurt (Caltech/IPAC), M. Rizzo (NASA-GSFC)" data-source="https://science.nasa.gov/asset/roman/fornax-a/"><img src="assets/nasa/roman-galaxia-fornax-a-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Galáxia envolta em um halo difuso de estrelas, com uma galáxia espiral menor ao lado"><span class="photo-caption"><b>Galáxia Fornax A</b><small>Publicada em dez 2026</small></span></a>
+          <a class="photo" href="assets/nasa/roman-aglomerado-abell-3128.webp" data-credit="NASA, STScI, Caltech/IPAC. Processamento: R. Hurt, V. Mehta (Caltech/IPAC), A. Pagan, J. DePasquale, D. Fadda (STScI), M. Rizzo (NASA-GSFC)" data-source="https://science.nasa.gov/asset/roman/abell-3128/"><img src="assets/nasa/roman-aglomerado-abell-3128-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Centenas de galáxias espalhadas sobre um fundo escuro, com uma estrela azulada brilhante"><span class="photo-caption"><b>Aglomerado Abell 3128</b><small>Publicada em dez 2026</small></span></a>
+          <a class="photo" href="assets/nasa/roman-grande-nuvem-de-magalhaes.webp" data-credit="NASA, STScI, Caltech/IPAC. Processamento: A. Pagan, J. DePasquale, D. Fadda, A. Bellini (STScI), R. Hurt, R. Akeson (Caltech/IPAC), M. Rizzo (NASA-GSFC)" data-source="https://science.nasa.gov/asset/roman/large-magellanic-cloud/"><img src="assets/nasa/roman-grande-nuvem-de-magalhaes-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Campo denso de estrelas com pequenas nebulosas azuis e avermelhadas"><span class="photo-caption"><b>Grande Nuvem de Magalhães</b><small>Publicada em dez 2026</small></span></a>
+          </div>
+        </section>
+        <section class="scope" aria-labelledby="scope-hubble">
+          <div class="scope-head"><h2 id="scope-hubble">Telescópio Hubble</h2><p>Em órbita da Terra desde 1990, registra o universo principalmente em luz visível e ultravioleta.</p></div>
+          <div class="photo-grid">
+          <a class="photo" href="assets/nasa/hubble-montanha-mistica.webp" data-credit="NASA, ESA, Hubble 20th Anniversary Team, M. Livio (STScI)" data-source="https://science.nasa.gov/asset/hubble/hubble-captures-view-of-mystic-mountain/"><img src="assets/nasa/hubble-montanha-mistica-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Torre de gás e poeira com jatos saindo do topo, sobre um fundo azul e alaranjado"><span class="photo-caption"><b>Montanha Mística</b><small>Publicada em abr 2010</small></span></a>
+          <a class="photo" href="assets/nasa/hubble-nebulosa-da-borboleta.webp" data-credit="NASA, ESA, Hubble SM4 ERO Team" data-source="https://science.nasa.gov/asset/hubble/butterfly-emerges-from-stellar-demise-in-planetary-nebula-ngc-6302/"><img src="assets/nasa/hubble-nebulosa-da-borboleta-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Duas asas de gás rosado e alaranjado que se abrem a partir de um centro estreito"><span class="photo-caption"><b>Nebulosa da Borboleta</b><small>Publicada em set 2009</small></span></a>
+          <a class="photo" href="assets/nasa/hubble-galaxia-do-redemoinho.webp" data-credit="NASA, ESA, S. Beckwith (STScI), Hubble Heritage Team (STScI/AURA)" data-source="https://science.nasa.gov/asset/hubble/out-of-this-whirl-the-whirlpool-galaxy-m51-and-companion-galaxy/"><img src="assets/nasa/hubble-galaxia-do-redemoinho-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Galáxia espiral vista de frente, com braços pontilhados de rosa e uma galáxia companheira"><span class="photo-caption"><b>Galáxia do Redemoinho</b><small>Publicada em abr 2005</small></span></a>
+          <a class="photo" href="assets/nasa/hubble-nebulosa-do-caranguejo.webp" data-credit="NASA, ESA, STScI, W. Blair (JHU). Processamento: J. DePasquale (STScI)" data-source="https://science.nasa.gov/asset/hubble/crab-nebula-1999/"><img src="assets/nasa/hubble-nebulosa-do-caranguejo-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Restos de uma supernova com filamentos coloridos em volta de um interior esbranquiçado"><span class="photo-caption"><b>Nebulosa do Caranguejo</b><small>Publicada em mar 2026</small></span></a>
+          <a class="photo" href="assets/nasa/hubble-saturno.webp" data-credit="NASA, ESA, A. Simon (GSFC), M. H. Wong (UC Berkeley), OPAL Team" data-source="https://science.nasa.gov/asset/hubble/saturn-2019/"><img src="assets/nasa/hubble-saturno-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Saturno em tons dourados com os anéis bem abertos sobre o fundo preto"><span class="photo-caption"><b>Saturno</b><small>Publicada em set 2019</small></span></a>
+          <a class="photo" href="assets/nasa/hubble-galaxia-do-sombreiro.webp" data-credit="ESA/Hubble &amp; NASA, K. Noll" data-source="https://science.nasa.gov/asset/hubble/sombrero-galaxy-2/"><img src="assets/nasa/hubble-galaxia-do-sombreiro-mini.webp" width="640" height="800" loading="lazy" decoding="async" alt="Galáxia vista quase de lado, com núcleo claro e uma faixa escura de poeira"><span class="photo-caption"><b>Galáxia do Sombreiro</b><small>Publicada em abr 2025</small></span></a>
+          </div>
+        </section>
+        <section class="scope" aria-labelledby="scope-apod">
+          <div class="scope-head"><h2 id="scope-apod">Foto do dia</h2><p>A imagem astronômica que a NASA publica a cada dia, de telescópios e fotógrafos variados.</p></div>
+          <div id="apodGallery" class="gallery-feature"><div class="skeleton"></div></div>
+        </section>
+        <p class="disclaimer">Imagens obtidas de fontes públicas da NASA e de seus parceiros, com cores aplicadas no processamento científico. O QZ Cosmos não é afiliado à NASA.</p>
+      </div>
+    </section>
+
+    <section id="astro" class="page">
+      <div class="page-title"><span class="eyebrow">QZ COSMOS · EXPERIÊNCIAS</span><h1>Olhe para cima.<br><em>Viva o universo.</em></h1><p>Uma experiência de observação astronômica para aproximar pessoas do céu.</p></div>
+      <div class="astro-hero"><span>QZ</span><div><b>QZ COSMOS ASTROTOUR</b><small>O universo mais perto de você.</small></div></div>
+      <div class="info-panel"><span class="eyebrow">EM BREVE</span><h2>Noites de observação</h2><p>Informações sobre eventos, experiências com telescópios e atividades especiais serão divulgadas por aqui.</p><a class="primary" href="https://www.instagram.com/qzcosmos/" target="_blank" rel="noopener">ACOMPANHAR NOVIDADES ↗</a></div>
+      <div class="info-panel"><span class="eyebrow">SOBRE O PROJETO</span><h2>Ciência para todos.</h2><p>QZ Cosmos é um projeto independente de divulgação científica e astronomia, movido pela curiosidade e pela vontade de explorar o universo.</p></div>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="#home" data-route="home" class="nav-item active"><span>⌂</span><small>Início</small></a>
+    <a href="#sky" data-route="sky" class="nav-item"><span>◒</span><small>Céu</small></a>
+    <a href="#space" data-route="space" class="nav-item"><span>◎</span><small>Espaço</small></a>
+    <a href="#gallery" data-route="gallery" class="nav-item"><span>✧</span><small>Galeria</small></a>
+    <a href="#astro" data-route="astro" class="nav-item"><span>⌖</span><small>AstroTour</small></a>
+  </nav>
+  <footer>QZ COSMOS EXPLORER <span>·</span> EXPLORAR É DA NOSSA NATUREZA</footer>
+  <dialog id="lightbox" class="lightbox" aria-label="Foto ampliada">
+    <button class="lb-btn lb-close" type="button" aria-label="Fechar">✕</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Foto anterior">‹</button>
+    <figure><img id="lbImage" alt=""><figcaption><b id="lbTitle"></b><small id="lbMeta"></small><span id="lbCredit" class="lb-credit" hidden></span><a id="lbSource" class="lb-source" target="_blank" rel="noopener" hidden>VER NA NASA ↗</a></figcaption></figure>
+    <button class="lb-btn lb-next" type="button" aria-label="Próxima foto">›</button>
+  </dialog>
+  <script src="app.js"></script>
+</body></html>
