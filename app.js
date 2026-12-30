@@ -221,7 +221,6 @@ function openUniverseArticle(id){
 }
 $('universeClose')?.addEventListener('click',()=>universeDialog.close());
 universeDialog?.addEventListener('click',e=>{if(e.target===universeDialog)universeDialog.close();});
-function moveUniverseArticle(delta){const i=universeFlat.findIndex(t=>t.id===$('universeDialogTitle').dataset.topicId);const next=universeFlat[i+delta];if(next)openUniverseArticle(next.id);}
 $('universePrev')?.addEventListener('click',()=>{const title=$('universeArticleTitle').textContent;const i=universeFlat.findIndex(t=>t.title===title);if(i>0)openUniverseArticle(universeFlat[i-1].id);});
 $('universeNext')?.addEventListener('click',()=>{const title=$('universeArticleTitle').textContent;const i=universeFlat.findIndex(t=>t.title===title);if(i>=0&&i<universeFlat.length-1)openUniverseArticle(universeFlat[i+1].id);});
 $('universeSearch')?.addEventListener('input',e=>renderUniverseLibrary(e.target.value));
