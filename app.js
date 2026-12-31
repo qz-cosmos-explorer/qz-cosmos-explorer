@@ -219,21 +219,50 @@ function openUniverseArticle(id){
  $('universePrev').disabled=universeFlat.indexOf(topic)===0;$('universeNext').disabled=universeFlat.indexOf(topic)===universeFlat.length-1;
  if(!universeDialog.open)universeDialog.showModal();
  const galleries={
-  'gas-giants':[{name:'Júpiter',kind:'jupiter'},{name:'Saturno',kind:'saturn'}],
-  'ice-giants':[{name:'Urano',kind:'uranus'},{name:'Netuno',kind:'neptune'}],
-  'dwarf-planets':[{name:'Ceres',kind:'ceres'},{name:'Plutão',kind:'pluto'},{name:'Haumea',kind:'haumea'},{name:'Makemake',kind:'makemake'},{name:'Éris',kind:'eris'}]
+  'gas-giants':[
+   {name:'Júpiter',kind:'jupiter',query:'Jupiter planet NASA Juno full disk'},
+   {name:'Saturno',kind:'saturn',query:'Saturn planet NASA Cassini full disk'}
+  ],
+  'ice-giants':[
+   {name:'Urano',kind:'uranus',query:'Uranus planet NASA Voyager 2 image'},
+   {name:'Netuno',kind:'neptune',query:'Neptune planet NASA Voyager 2 image'}
+  ],
+  'dwarf-planets':[
+   {name:'Ceres',kind:'ceres',query:'Ceres dwarf planet NASA Dawn spacecraft'},
+   {name:'Plutão',kind:'pluto',query:'Pluto dwarf planet NASA New Horizons'},
+   {name:'Haumea',kind:'haumea',query:'Haumea dwarf planet NASA artist illustration'},
+   {name:'Makemake',kind:'makemake',query:'Makemake dwarf planet NASA artist illustration'},
+   {name:'Éris',kind:'eris',query:'Eris dwarf planet NASA artist illustration'}
+  ]
  };
  const gallery=galleries[topic.id];
  if(gallery){
   fallback.hidden=true;pair.hidden=false;
-  if(topic.id==='dwarf-planets')pair.classList.add('universe-dwarf-gallery');
+  pair.classList.toggle('universe-dwarf-gallery',topic.id==='dwarf-planets');
+  const usedImageUrls=new Set();
   gallery.forEach(planet=>{
    const figure=document.createElement('figure');figure.className='universe-planet-figure';
+   const image=document.createElement('img');image.className='universe-planet-photo';image.alt='Imagem de '+planet.name+' no espaço';image.loading='eager';image.decoding='async';image.hidden=true;
    const orb=document.createElement('div');orb.className='universe-planet-orb '+planet.kind;orb.setAttribute('role','img');orb.setAttribute('aria-label','Representação ilustrativa de '+planet.name);
+   image.addEventListener('load',()=>{image.hidden=false;orb.hidden=true;},{once:true});
+   image.addEventListener('error',()=>{image.hidden=true;orb.hidden=false;},{once:true});
    const caption=document.createElement('figcaption');caption.textContent=planet.name;
-   figure.append(orb,caption);pair.append(figure);
+   figure.append(image,orb,caption);pair.append(figure);
+   fetch('https://images-api.nasa.gov/search?q='+encodeURIComponent(planet.query)+'&media_type=image&page_size=30')
+    .then(response=>{if(!response.ok)throw new Error('NASA image search unavailable');return response.json();})
+    .then(data=>{
+     if(requestId!==universeImageRequest)return;
+     const items=data.collection?.items||[];
+     const candidate=items.find(item=>{
+      const url=item.links?.find(link=>link.rel==='preview'&&link.href)?.href;
+      return url&&!usedImageUrls.has(url)&&item.data?.[0]?.media_type==='image';
+     });
+     const url=candidate?.links?.find(link=>link.rel==='preview'&&link.href)?.href;
+     if(url){usedImageUrls.add(url);image.src=url;}
+    })
+    .catch(()=>{if(requestId===universeImageRequest){image.hidden=true;orb.hidden=false;}});
   });
-  $('universeImageCredit').textContent='ILUSTRAÇÕES ESQUEMÁTICAS · QZ COSMOS';
+  $('universeImageCredit').textContent='ACERVO DE IMAGENS NASA · QZ COSMOS';
   return;
  }
  fetch('https://images-api.nasa.gov/search?q='+encodeURIComponent(topic.search)+'&media_type=image&page_size=12')
