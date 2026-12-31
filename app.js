@@ -397,26 +397,22 @@ renderUniverseLibrary();
    else{title='Habitat altamente especializado';body='Um habitat precisaria resistir a condições ambientais extremas e manter suporte de vida independente. Mesmo com uma estrutura protegida, este destino exigiria engenharia muito além de uma instalação habitável convencional.';}
   }
   const oldMascot=$('survivalMascot');if(oldMascot)oldMascot.remove();
-  if(protection==='none'){
-   const jokes={
-    moon:'Um pequeno passo para a humanidade… um tombo gigante para mim.',
-    mars:'Houston, temos um probleminha. E eu esqueci o capacete.',
-    venus:'Vim pela vista. Fiquei pela… combustão.',
-    mercury:'Alguém pode apagar o Sol? Bem rapidinho?',
-    jupiter:'Cadê o chão?! EU QUERO FALAR COM O GERENTE DO PLANETA!',
-    saturn:'Os anéis são lindos. Pena que não alugam um traje.',
-    uranus:'Eu sabia que devia ter trazido um casaquinho. E mais umas 400 camadas.',
-    neptune:'Frio desse jeito? Meu último pensamento foi: que azul bonito…',
-    pluto:'Tão longe de casa… e ainda vim sem casaco. Genial.',
-    ceres:'Pequeno planeta, grande arrependimento.',
-    europa:'Eu só queria ver o oceano. Não precisava congelar a visita!',
-    titan:'Metano no ar e eu sem nem uma máscara. Planejamento nota zero.'
-   };
-   const mascot=document.createElement('div');mascot.id='survivalMascot';mascot.className='survival-mascot';
-   mascot.innerHTML='<div class="survival-mascot-figure" aria-hidden="true"><div class="survival-mascot-helmet"><i>×</i><i>×</i><span></span></div><div class="survival-mascot-body"><b>QZ</b></div><div class="survival-mascot-boot left"></div><div class="survival-mascot-boot right"></div></div><div class="survival-mascot-caption"><strong>Tripulante 01</strong><span></span></div>';
-   mascot.querySelector('.survival-mascot-caption span').textContent=jokes[selected.id]||'Acho que esqueci um detalhe importante: sobreviver.';
-   $('survivalVerdict').parentElement.parentElement.insertAdjacentElement('afterend',mascot);
-  }
+  const mascotMood = gas || protection==='none' ? 'dead' :
+   protection==='suit' ? (['moon','mars','mercury','pluto','ceres','europa'].includes(selected.id) ? 'awkward' : 'worried') :
+   (['moon','mars','pluto','ceres','europa','titan'].includes(selected.id) ? 'happy' : 'awkward');
+  const mascotJokes = {
+   dead: gas ? 'É lindo… mas alguém me explica onde fica o chão? 😵' : 'Eu tinha um plano… só esqueci a parte de respirar.',
+   awkward: protection==='suit' ?
+    'Dá pra ficar um pouquinho! Mas já deixa a nave ligada, por favor.' :
+    'Com esse habitat até dá… mas quero manual, equipe e botão de emergência.',
+   worried: 'Meu traje pediu demissão antes de mim. Melhor voltar com tecnologia reforçada!',
+   happy: 'Tem ar, tem abrigo e suporte de vida? Já estou chamando isso de lar! 🚀'
+  };
+  const mascot=document.createElement('div');mascot.id='survivalMascot';
+  mascot.className='survival-mascot mood-'+mascotMood;
+  mascot.innerHTML='<div class="survival-mascot-figure" aria-hidden="true"><div class="survival-mascot-helmet"><span class="survival-mascot-face"><i></i><i></i><b></b></span><span class="survival-mascot-glint"></span></div><div class="survival-mascot-body"><b>QZ</b></div><div class="survival-mascot-boot left"></div><div class="survival-mascot-boot right"></div></div><div class="survival-mascot-caption"><strong>Tripulante 01 · QZ</strong><span></span></div>';
+  mascot.querySelector('.survival-mascot-caption span').textContent=mascotJokes[mascotMood];
+  $('survivalVerdict').parentElement.parentElement.insertAdjacentElement('afterend',mascot);
   $('survivalVerdict').textContent=title;$('survivalReportText').textContent=body;$('survivalNote').textContent=note;
   $('survivalHazards').innerHTML=selected.hazards.map(h=>'<div class="survival-hazard">⚠ '+h+'</div>').join('');
   $('survivalVerdictIcon').textContent=gas||protection==='none'?'⚠':'✦';$('survivalReport').hidden=false;$('survivalReport').scrollIntoView({behavior:'smooth',block:'nearest'});
