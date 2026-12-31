@@ -213,7 +213,7 @@ function renderUniverseLibrary(query=''){
   const section=document.createElement('section');section.className='universe-topic-group';
   const heading=document.createElement('div');heading.className='universe-topic-heading';heading.innerHTML='<span></span><h2></h2><small></small>';heading.querySelector('span').textContent=group.category;heading.querySelector('h2').textContent=group.name;heading.querySelector('small').textContent=matches.length+' capítulos';section.appendChild(heading);
   const grid=document.createElement('div');grid.className='universe-topic-grid';
-  matches.forEach(topic=>{const button=document.createElement('button');button.type='button';button.className='universe-topic-card';button.dataset.topicId=topic.id;button.innerHTML='<span class="universe-topic-icon"></span><span class="universe-topic-copy"><b></b><small></small></span><span class="universe-topic-arrow">↗</span>';button.querySelector('.universe-topic-icon').textContent=topic.icon;button.querySelector('b').textContent=topic.title;button.querySelector('small').textContent=topic.lead;button.addEventListener('click',()=>openUniverseArticle(topic.id));grid.appendChild(button);});
+  matches.forEach(topic=>{const button=document.createElement('button');button.type='button';button.className='universe-topic-card';button.dataset.topicId=topic.id;button.innerHTML='<span class="universe-topic-icon"></span><span class="universe-topic-copy"><b></b><small></small></span><span class="universe-topic-arrow">↗</span>';button.querySelector('.universe-topic-icon').textContent=topic.icon;button.querySelector('b').textContent=topic.title;button.querySelector('small').textContent=topic.lead;grid.appendChild(button);});
   section.appendChild(grid);universeTopics.appendChild(section);
  });
 }
@@ -231,7 +231,10 @@ function openUniverseArticle(id){
  fallback.hidden=false;pair.hidden=true;pair.innerHTML='';pair.className='universe-planet-pair';
  $('universeImageCredit').textContent='PREPARANDO IMAGEM…';
  $('universePrev').disabled=universeFlat.indexOf(topic)===0;$('universeNext').disabled=universeFlat.indexOf(topic)===universeFlat.length-1;
- if(!universeDialog.open)universeDialog.showModal();
+ if(!universeDialog.open){
+   try{universeDialog.showModal();}
+   catch{universeDialog.setAttribute('open','');}
+  }
  const galleries={
   'gas-giants':[
    {name:'Júpiter',kind:'jupiter',query:'Jupiter planet NASA Juno full disk'},
@@ -251,13 +254,13 @@ function openUniverseArticle(id){
  };
  const gallery=galleries[topic.id];
  if(gallery){
-  fallback.hidden=true;pair.hidden=false;
+  fallback.hidden=true;fallback.style.display='none';pair.hidden=false;pair.style.display='grid';pair.style.visibility='visible';
   pair.classList.toggle('universe-dwarf-gallery',topic.id==='dwarf-planets');
   const usedImageUrls=new Set();
   gallery.forEach(planet=>{
    const figure=document.createElement('figure');figure.className='universe-planet-figure';
    const image=document.createElement('img');image.className='universe-planet-photo';image.alt='Imagem de '+planet.name+' no espaço';image.loading='eager';image.decoding='async';image.hidden=true;
-   const orb=document.createElement('div');orb.className='universe-planet-orb '+planet.kind;orb.setAttribute('role','img');orb.setAttribute('aria-label','Representação ilustrativa de '+planet.name);
+   const orb=document.createElement('div');orb.className='universe-planet-orb '+planet.kind;orb.hidden=false;orb.style.display='block';orb.setAttribute('role','img');orb.setAttribute('aria-label','Representação ilustrativa de '+planet.name);
    const caption=document.createElement('figcaption');caption.textContent=planet.name;
    figure.append(image,orb,caption);pair.append(figure);
    let imageCandidates=[];let imageCandidateIndex=0;
@@ -315,4 +318,9 @@ $('universePrev')?.addEventListener('click',()=>{const title=$('universeArticleT
 $('universeNext')?.addEventListener('click',()=>{const title=$('universeArticleTitle').textContent;const i=universeFlat.findIndex(t=>t.title===title);if(i>=0&&i<universeFlat.length-1)openUniverseArticle(universeFlat[i+1].id);});
 $('universeSearch')?.addEventListener('input',e=>renderUniverseLibrary(e.target.value));
 renderUniverseLibrary();
+ // Delegação de eventos: mantém a abertura dos artigos após filtros e novas renderizações.
+ universeTopics?.addEventListener('click',event=>{
+  const card=event.target.closest('.universe-topic-card[data-topic-id]');
+  if(card)openUniverseArticle(card.dataset.topicId);
+ });
 
