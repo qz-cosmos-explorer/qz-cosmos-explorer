@@ -396,6 +396,27 @@ renderUniverseLibrary();
    if(habitatOK){title='Sobrevivência possível com infraestrutura';body='Um habitat pressurizado, isolado e com suporte de vida poderia criar um ambiente interno controlado. A sobrevivência dependeria de energia confiável, oxigênio, água, controle térmico, proteção contra radiação e logística de reabastecimento.';}
    else{title='Habitat altamente especializado';body='Um habitat precisaria resistir a condições ambientais extremas e manter suporte de vida independente. Mesmo com uma estrutura protegida, este destino exigiria engenharia muito além de uma instalação habitável convencional.';}
   }
+  const oldMascot=$('survivalMascot');if(oldMascot)oldMascot.remove();
+  if(protection==='none'){
+   const jokes={
+    moon:'Um pequeno passo para a humanidade… um tombo gigante para mim.',
+    mars:'Houston, temos um probleminha. E eu esqueci o capacete.',
+    venus:'Vim pela vista. Fiquei pela… combustão.',
+    mercury:'Alguém pode apagar o Sol? Bem rapidinho?',
+    jupiter:'Cadê o chão?! EU QUERO FALAR COM O GERENTE DO PLANETA!',
+    saturn:'Os anéis são lindos. Pena que não alugam um traje.',
+    uranus:'Eu sabia que devia ter trazido um casaquinho. E mais umas 400 camadas.',
+    neptune:'Frio desse jeito? Meu último pensamento foi: que azul bonito…',
+    pluto:'Tão longe de casa… e ainda vim sem casaco. Genial.',
+    ceres:'Pequeno planeta, grande arrependimento.',
+    europa:'Eu só queria ver o oceano. Não precisava congelar a visita!',
+    titan:'Metano no ar e eu sem nem uma máscara. Planejamento nota zero.'
+   };
+   const mascot=document.createElement('div');mascot.id='survivalMascot';mascot.className='survival-mascot';
+   mascot.innerHTML='<div class="survival-mascot-figure" aria-hidden="true"><div class="survival-mascot-helmet"><i>×</i><i>×</i><span></span></div><div class="survival-mascot-body"><b>QZ</b></div><div class="survival-mascot-boot left"></div><div class="survival-mascot-boot right"></div></div><div class="survival-mascot-caption"><strong>Tripulante 01</strong><span></span></div>';
+   mascot.querySelector('.survival-mascot-caption span').textContent=jokes[selected.id]||'Acho que esqueci um detalhe importante: sobreviver.';
+   $('survivalVerdict').parentElement.parentElement.insertAdjacentElement('afterend',mascot);
+  }
   $('survivalVerdict').textContent=title;$('survivalReportText').textContent=body;$('survivalNote').textContent=note;
   $('survivalHazards').innerHTML=selected.hazards.map(h=>'<div class="survival-hazard">⚠ '+h+'</div>').join('');
   $('survivalVerdictIcon').textContent=gas||protection==='none'?'⚠':'✦';$('survivalReport').hidden=false;$('survivalReport').scrollIntoView({behavior:'smooth',block:'nearest'});
