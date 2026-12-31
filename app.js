@@ -271,7 +271,7 @@ function openUniverseArticle(id){
    image.addEventListener('error',tryNextPlanetImage);
    fetch('https://images-api.nasa.gov/search?q='+encodeURIComponent(planet.query)+'&media_type=image&page_size=50')
     .then(response=>{if(!response.ok)throw new Error('NASA image search unavailable');return response.json();})
-    .then(data=>{
+    .then(async data=>{
      if(requestId!==universeImageRequest)return;
      const items=data.collection?.items||[];
      const imageItems=items.filter(item=>item.data?.[0]?.media_type==='image').slice(0,18);
