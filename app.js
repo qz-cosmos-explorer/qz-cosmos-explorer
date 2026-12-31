@@ -324,3 +324,86 @@ renderUniverseLibrary();
   if(card)openUniverseArticle(card.dataset.topicId);
  });
 
+
+/* QZ COSMOS — Simulador interativo de ambientes extraterrestres */
+(()=>{
+ const root=document.getElementById('survivalDestinations');if(!root)return;
+ const worlds=[
+ {id:'moon',name:'Lua',kind:'moon',type:'Satélite natural',group:'moon',temp:'−20 °C*',gravity:'1,62 m/s²',air:'Vácuo',surface:'Rochosa',pressure:'Praticamente zero',hazards:['Sem oxigênio respirável','Vácuo e variações térmicas','Radiação e micrometeoritos'],intro:'Um mundo sem atmosfera significativa, com poeira fina, crateras e extremos térmicos.',scene:'Superfície lunar',note:'*A temperatura varia enormemente conforme iluminação e local. O valor é apenas uma referência ambiental.'},
+ {id:'mars',name:'Marte',kind:'mars',type:'Planeta rochoso',group:'planet',temp:'−65 °C',gravity:'3,71 m/s²',air:'CO₂ (95%)',surface:'Rochosa',pressure:'~0,6% da terrestre',hazards:['Atmosfera irrespirável e muito rarefeita','Frio intenso e poeira','Radiação na superfície'],intro:'Um deserto frio, com atmosfera muito fina de dióxido de carbono e paisagens avermelhadas.',scene:'Planícies de Marte',note:'A temperatura média é aproximada; valores locais e sazonais variam bastante.'},
+ {id:'venus',name:'Vênus',kind:'venus',type:'Planeta rochoso',group:'planet',temp:'~465 °C',gravity:'8,87 m/s²',air:'CO₂ + nuvens de ácido sulfúrico',surface:'Rochosa',pressure:'~92 vezes a terrestre',hazards:['Calor capaz de destruir equipamentos comuns','Pressão esmagadora','Atmosfera corrosiva e sem oxigênio'],intro:'Um planeta de superfície extremamente quente, pressão esmagadora e atmosfera dominada por dióxido de carbono.',scene:'Planícies vulcânicas de Vênus',note:'A superfície de Vênus é hostil até para sondas robóticas; um traje espacial convencional não seria suficiente.'},
+ {id:'mercury',name:'Mercúrio',kind:'mercury',type:'Planeta rochoso',group:'planet',temp:'−180 a 430 °C',gravity:'3,70 m/s²',air:'Exosfera extremamente tênue',surface:'Rochosa',pressure:'Quase vácuo',hazards:['Vácuo e ausência de ar respirável','Variação térmica extrema','Radiação solar intensa'],intro:'Um mundo craterado muito próximo do Sol, com dias escaldantes e noites extremamente frias.',scene:'Terreno craterado de Mercúrio',note:'Temperaturas variam com latitude, horário local e condições de iluminação.'},
+ {id:'jupiter',name:'Júpiter',kind:'jupiter',type:'Gigante gasoso',group:'planet',temp:'~−110 °C**',gravity:'~24,8 m/s²***',air:'H₂ e He',surface:'Sem superfície sólida',pressure:'Aumenta profundamente',hazards:['Não há solo para pousar','Pressão e temperatura crescem com a profundidade','Radiação intensa e tempestades'],intro:'O maior planeta do Sistema Solar é um gigante gasoso: não existe uma superfície sólida definida onde caminhar.',scene:'Topo das nuvens de Júpiter',note:'**Temperatura aproximada no topo das nuvens. ***Gravidade de referência próxima ao nível de pressão de 1 bar. Traje não permite exploração humana direta.'},
+ {id:'saturn',name:'Saturno',kind:'saturn',type:'Gigante gasoso',group:'planet',temp:'~−140 °C**',gravity:'~10,4 m/s²***',air:'H₂ e He',surface:'Sem superfície sólida',pressure:'Aumenta profundamente',hazards:['Não há superfície sólida para pouso','Pressão e calor crescentes no interior','Ventos extremos e ambiente hostil'],intro:'Um gigante gasoso com anéis espetaculares, mas sem chão sólido para uma pessoa pisar.',scene:'Atmosfera de Saturno',note:'**Temperatura aproximada no topo das nuvens. ***Gravidade de referência próxima ao nível de pressão de 1 bar.'},
+ {id:'uranus',name:'Urano',kind:'uranus',type:'Gigante de gelo',group:'planet',temp:'~−195 °C',gravity:'~8,7 m/s²',air:'H₂, He e metano',surface:'Sem superfície sólida acessível',pressure:'Aumenta com a profundidade',hazards:['Frio extremo','Sem superfície sólida para caminhar','Pressão crescente no interior'],intro:'Um gigante de gelo de coloração azul-esverdeada, com atmosfera gelada e interior de alta pressão.',scene:'Atmosfera de Urano',note:'Não há uma superfície sólida convencional acessível. Os valores atmosféricos são aproximados.'},
+ {id:'neptune',name:'Netuno',kind:'neptune',type:'Gigante de gelo',group:'planet',temp:'~−200 °C',gravity:'~11,2 m/s²',air:'H₂, He e metano',surface:'Sem superfície sólida acessível',pressure:'Aumenta com a profundidade',hazards:['Frio extremo','Ventos supersônicos','Sem superfície sólida para caminhar'],intro:'Um mundo azul distante, marcado por ventos extremamente rápidos e camadas profundas de atmosfera.',scene:'Atmosfera de Netuno',note:'Temperatura aproximada das camadas superiores; não existe solo sólido convencional para pouso.'},
+ {id:'pluto',name:'Plutão',kind:'pluto',type:'Planeta anão',group:'dwarf',temp:'~−230 °C',gravity:'0,62 m/s²',air:'N₂, CH₄ e CO em traços',surface:'Gelo e rocha',pressure:'Atmosfera extremamente tênue',hazards:['Frio extremo','Atmosfera muito rarefeita','Baixa gravidade e radiação'],intro:'Um pequeno mundo gelado no Cinturão de Kuiper, com montanhas de gelo e uma atmosfera tênue que muda com as estações.',scene:'Planícies geladas de Plutão',note:'A atmosfera de Plutão é muito tênue e pode congelar e colapsar parcialmente à superfície conforme as estações.'},
+ {id:'ceres',name:'Ceres',kind:'ceres',type:'Planeta anão',group:'dwarf',temp:'~−105 °C*',gravity:'0,27 m/s²',air:'Sem atmosfera densa',surface:'Rocha e gelo',pressure:'Quase vácuo',hazards:['Vácuo e falta de oxigênio','Frio intenso','Radiação e baixa gravidade'],intro:'O maior objeto do cinturão de asteroides, com evidências de gelo e materiais salinos em sua superfície.',scene:'Terreno de Ceres',note:'*Temperatura superficial aproximada; varia conforme a iluminação e a localização.'},
+ {id:'europa',name:'Europa',kind:'europa',type:'Lua de Júpiter',group:'moon',temp:'~−160 °C*',gravity:'1,31 m/s²',air:'Oxigênio muito tênue',surface:'Gelo de água',pressure:'Quase vácuo',hazards:['Superfície congelada e sem ar respirável','Radiação intensa de Júpiter','Frio extremo'],intro:'Uma lua coberta por gelo, que provavelmente esconde um oceano global sob sua crosta.',scene:'Crosta congelada de Europa',note:'*Temperatura superficial aproximada. O oceano subterrâneo não é um ambiente acessível sem tecnologia especializada.'},
+ {id:'titan',name:'Titã',kind:'titan',type:'Lua de Saturno',group:'moon',temp:'~−179 °C',gravity:'1,35 m/s²',air:'Nitrogênio + metano',surface:'Gelo de água e lagos de hidrocarbonetos',pressure:'~1,5 vez a terrestre',hazards:['Frio criogênico','Atmosfera sem oxigênio respirável','Lagos de metano e etano'],intro:'Uma lua com atmosfera espessa, rios e lagos de metano e etano líquidos — um dos ambientes mais curiosos do Sistema Solar.',scene:'Paisagem de Titã',note:'A pressão é maior que a da Terra, mas a atmosfera não é respirável e a temperatura é extremamente baixa.'}
+ ];
+ let selected=null,protection='none',filter='all',imageToken=0;
+ const $=id=>document.getElementById(id);
+ function render(){
+  root.innerHTML='';
+  worlds.filter(w=>filter==='all'||w.group===filter).forEach(w=>{
+   const card=document.createElement('button');card.type='button';card.className='survival-destination'+(selected?.id===w.id?' active':'');card.dataset.world=w.id;
+   card.innerHTML='<span class="survival-dest-arrow">↗</span><span class="survival-dest-art"><span class="survival-dest-orb '+w.kind+'"></span></span><span class="survival-dest-info"><small>'+w.type+'</small><b>'+w.name+'</b><span>'+w.intro+'</span></span>';
+   card.addEventListener('click',()=>choose(w.id));root.appendChild(card);
+  });
+ }
+ function choose(id){
+  selected=worlds.find(w=>w.id===id);protection='none';
+  $('survivalMission').hidden=false;$('survivalSelectedName').textContent=selected.name;$('survivalSelectedIntro').textContent=selected.intro;
+  $('survivalSceneType').textContent=selected.type.toUpperCase();$('survivalSceneCaption').textContent=selected.scene;
+  $('survivalSceneImage').hidden=true;$('survivalSceneImage').removeAttribute('src');$('survivalSceneOrb').className='survival-scene-orb '+selected.kind;
+  const metrics=[['TEMPERATURA',selected.temp],['GRAVIDADE',selected.gravity],['ATMOSFERA',selected.air],['SUPERFÍCIE',selected.surface],['PRESSÃO',selected.pressure]];
+  $('survivalMetrics').innerHTML=metrics.map(([a,b])=>'<div class="survival-metric"><small>'+a+'</small><b>'+b+'</b></div>').join('');
+  document.querySelectorAll('.survival-protection button').forEach(b=>b.classList.toggle('active',b.dataset.protection==='none'));
+  $('survivalReport').hidden=true;render();
+  $('survivalMission').scrollIntoView({behavior:'smooth',block:'start'});
+  loadScene(selected);
+ }
+ function loadScene(world){
+  const token=++imageToken;const img=$('survivalSceneImage');const q=encodeURIComponent(world.name+' planet moon NASA spacecraft surface full disk');
+  fetch('https://images-api.nasa.gov/search?q='+q+'&media_type=image&page_size=20')
+   .then(r=>{if(!r.ok)throw Error('image');return r.json()})
+   .then(data=>{
+    if(token!==imageToken)return;
+    const items=data.collection?.items||[];
+    const match=items.find(x=>x.links?.some(l=>l.rel==='preview'&&l.href)&&!/(diagram|poster|model|illustration|artwork)/i.test(x.data?.[0]?.title||''))||items.find(x=>x.links?.some(l=>l.rel==='preview'&&l.href));
+    const url=match?.links?.find(l=>l.rel==='preview'&&l.href)?.href;
+    if(!url)return;
+    img.onload=()=>{if(token===imageToken){img.hidden=false;$('survivalSceneOrb').hidden=true;}};
+    img.onerror=()=>{if(token===imageToken){img.hidden=true;$('survivalSceneOrb').hidden=false;}};
+    img.src=url;
+   }).catch(()=>{if(token===imageToken){img.hidden=true;$('survivalSceneOrb').hidden=false;}});
+ }
+ function evaluate(){
+  if(!selected)return;
+  const gas=['jupiter','saturn','uranus','neptune'].includes(selected.id);
+  let title='',body='',note=selected.note;
+  if(gas){
+   title='Missão inviável';body='Este destino não possui uma superfície sólida convencional para pouso. À medida que se desce pela atmosfera, a pressão e a temperatura aumentam até ultrapassarem os limites de qualquer traje espacial humano atual. A missão exigiria sondas robóticas ou conceitos muito além da tecnologia humana operacional.';
+  }else if(protection==='none'){
+   title='Sem proteção: risco fatal';body='O ambiente não oferece condições para um ser humano permanecer exposto. A combinação de ausência de oxigênio respirável, pressão inadequada, temperatura extrema e outros perigos torna a exposição direta incompatível com a sobrevivência humana.';
+  }else if(protection==='suit'){
+   const suitOK=['moon','mars','mercury','pluto','ceres','europa'].includes(selected.id);
+   if(suitOK){title='Possível por tempo limitado';body='Um traje espacial apropriado poderia fornecer pressão, oxigênio e controle térmico dentro de limites operacionais. Ainda assim, a missão dependeria de suporte de vida, proteção contra radiação, comunicação, energia e abrigo seguro. Não seria possível simplesmente caminhar sem planejamento.';}
+   else{title='Traje convencional insuficiente';body='As condições deste mundo ultrapassam o que um traje espacial convencional foi projetado para suportar. Seria necessário um sistema especializado, proteção adicional e uma infraestrutura de missão que ainda não está disponível para exploração humana neste ambiente.';}
+  }else{
+   const habitatOK=['moon','mars','pluto','ceres','europa','titan'].includes(selected.id);
+   if(habitatOK){title='Sobrevivência possível com infraestrutura';body='Um habitat pressurizado, isolado e com suporte de vida poderia criar um ambiente interno controlado. A sobrevivência dependeria de energia confiável, oxigênio, água, controle térmico, proteção contra radiação e logística de reabastecimento.';}
+   else{title='Habitat altamente especializado';body='Um habitat precisaria resistir a condições ambientais extremas e manter suporte de vida independente. Mesmo com uma estrutura protegida, este destino exigiria engenharia muito além de uma instalação habitável convencional.';}
+  }
+  $('survivalVerdict').textContent=title;$('survivalReportText').textContent=body;$('survivalNote').textContent=note;
+  $('survivalHazards').innerHTML=selected.hazards.map(h=>'<div class="survival-hazard">⚠ '+h+'</div>').join('');
+  $('survivalVerdictIcon').textContent=gas||protection==='none'?'⚠':'✦';$('survivalReport').hidden=false;$('survivalReport').scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
+ document.querySelectorAll('[data-survival-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.survivalFilter;document.querySelectorAll('[data-survival-filter]').forEach(x=>x.classList.toggle('active',x===b));render();}));
+ document.querySelectorAll('.survival-protection button').forEach(b=>b.addEventListener('click',()=>{protection=b.dataset.protection;document.querySelectorAll('.survival-protection button').forEach(x=>x.classList.toggle('active',x===b));$('survivalReport').hidden=true;}));
+ $('survivalEvaluate').addEventListener('click',evaluate);
+ $('survivalChange').addEventListener('click',()=>{root.scrollIntoView({behavior:'smooth',block:'start'});});
+ $('survivalAnother').addEventListener('click',()=>{selected=null;$('survivalMission').hidden=true;$('survivalReport').hidden=true;render();root.scrollIntoView({behavior:'smooth',block:'start'});});
+ render();
+})();
