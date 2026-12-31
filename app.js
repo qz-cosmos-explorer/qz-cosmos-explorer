@@ -274,10 +274,19 @@ function openUniverseArticle(id){
     .then(data=>{
      if(requestId!==universeImageRequest)return;
      const items=data.collection?.items||[];
-     imageCandidates=items
-      .filter(item=>item.data?.[0]?.media_type==='image')
-      .flatMap(item=>(item.links||[]).filter(link=>link.href&&(link.rel==='preview'||/\.(jpg|jpeg|png|webp)(\?|$)/i.test(link.href))).map(link=>link.href))
-      .filter((url,index,all)=>!usedImageUrls.has(url)&&all.indexOf(url)===index);
+     const imageItems=items.filter(item=>item.data?.[0]?.media_type==='image').slice(0,18);
+     const resolved=await Promise.all(imageItems.map(async item=>{
+      const previews=(item.links||[]).filter(link=>link.href&&link.rel==='preview').map(link=>link.href);
+      if(previews.length)return previews;
+      if(!item.href)return [];
+      try{
+       const assetResponse=await fetch(item.href);
+       if(!assetResponse.ok)return [];
+       const files=await assetResponse.json();
+       return (Array.isArray(files)?files:[]).filter(url=>typeof url==='string'&&/\.(jpg|jpeg|png|webp)(\?|$)/i.test(url));
+      }catch{return [];}
+     }));
+     imageCandidates=resolved.flat().filter((url,index,all)=>!usedImageUrls.has(url)&&all.indexOf(url)===index);
      tryNextPlanetImage();
     })
     .catch(()=>{if(requestId===universeImageRequest){image.hidden=true;orb.hidden=false;}});
