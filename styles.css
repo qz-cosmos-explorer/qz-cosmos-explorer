@@ -113,3 +113,9 @@ body{background:#08090d}.stars{opacity:.12;background-image:radial-gradient(1px 
 .universe-planet-figure .universe-planet-orb{grid-row:1;grid-column:1}
 .universe-planet-figure .universe-planet-photo{grid-row:1;grid-column:1}
 @media(max-width:520px){.universe-planet-photo{height:clamp(125px,37vw,190px)}}
+
+
+/* Garantia visual para as três galerias planetárias no diálogo da enciclopédia. */
+#universePlanetPair:not([hidden]){display:grid!important;visibility:visible!important;opacity:1!important}
+#universePlanetPair:not([hidden]) .universe-planet-figure{display:grid!important;visibility:visible!important;opacity:1!important}
+#universePlanetPair:not([hidden]) .universe-planet-orb:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important}
