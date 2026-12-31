@@ -356,7 +356,7 @@ renderUniverseLibrary();
   selected=worlds.find(w=>w.id===id);protection='none';
   $('survivalMission').hidden=false;$('survivalSelectedName').textContent=selected.name;$('survivalSelectedIntro').textContent=selected.intro;
   $('survivalSceneType').textContent=selected.type.toUpperCase();$('survivalSceneCaption').textContent=selected.scene;
-  $('survivalSceneImage').hidden=true;$('survivalSceneImage').removeAttribute('src');$('survivalSceneOrb').className='survival-scene-orb '+selected.kind;
+  $('survivalSceneImage').hidden=true;$('survivalSceneImage').removeAttribute('src');$('survivalSceneOrb').hidden=false;$('survivalSceneOrb').className='survival-scene-orb '+selected.kind;
   const metrics=[['TEMPERATURA',selected.temp],['GRAVIDADE',selected.gravity],['ATMOSFERA',selected.air],['SUPERFÍCIE',selected.surface],['PRESSÃO',selected.pressure]];
   $('survivalMetrics').innerHTML=metrics.map(([a,b])=>'<div class="survival-metric"><small>'+a+'</small><b>'+b+'</b></div>').join('');
   document.querySelectorAll('.survival-protection button').forEach(b=>b.classList.toggle('active',b.dataset.protection==='none'));
