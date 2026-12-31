@@ -244,19 +244,30 @@ function openUniverseArticle(id){
    const figure=document.createElement('figure');figure.className='universe-planet-figure';
    const image=document.createElement('img');image.className='universe-planet-photo';image.alt='Imagem de '+planet.name+' no espaço';image.loading='eager';image.decoding='async';image.hidden=true;
    const orb=document.createElement('div');orb.className='universe-planet-orb '+planet.kind;orb.setAttribute('role','img');orb.setAttribute('aria-label','Representação ilustrativa de '+planet.name);
-   image.addEventListener('load',()=>{image.hidden=false;orb.hidden=true;},{once:true});
-   image.addEventListener('error',()=>{image.hidden=true;orb.hidden=false;},{once:true});
    const caption=document.createElement('figcaption');caption.textContent=planet.name;
    figure.append(image,orb,caption);pair.append(figure);
-   fetch('https://images-api.nasa.gov/search?q='+encodeURIComponent(planet.query)+'&media_type=image&page_size=30')
+   let imageCandidates=[];let imageCandidateIndex=0;
+   const tryNextPlanetImage=()=>{
+    if(requestId!==universeImageRequest)return;
+    if(imageCandidateIndex>=imageCandidates.length){image.hidden=true;orb.hidden=false;return;}
+    const url=imageCandidates[imageCandidateIndex++];
+    usedImageUrls.add(url);image.hidden=true;image.src=url;
+   };
+   image.addEventListener('load',()=>{if(requestId!==universeImageRequest)return;image.hidden=false;orb.hidden=true;});
+   image.addEventListener('error',tryNextPlanetImage);
+   fetch('https://images-api.nasa.gov/search?q='+encodeURIComponent(planet.query)+'&media_type=image&page_size=50')
     .then(response=>{if(!response.ok)throw new Error('NASA image search unavailable');return response.json();})
     .then(data=>{
      if(requestId!==universeImageRequest)return;
      const items=data.collection?.items||[];
-     const candidate=items.find(item=>{
-      const url=item.links?.find(link=>link.rel==='preview'&&link.href)?.href;
-      return url&&!usedImageUrls.has(url)&&item.data?.[0]?.media_type==='image';
-     });
+     imageCandidates=items
+      .filter(item=>item.data?.[0]?.media_type==='image')
+      .flatMap(item=>(item.links||[]).filter(link=>link.href&&(link.rel==='preview'||/\\.(jpg|jpeg|png|webp)(\\?|$)/i.test(link.href))).map(link=>link.href))
+      .filter((url,index,all)=>!usedImageUrls.has(url)&&all.indexOf(url)===index);
+     tryNextPlanetImage();
+    })
+    .catch(()=>{if(requestId===universeImageRequest){image.hidden=true;orb.hidden=false;}});
+  });
      const url=candidate?.links?.find(link=>link.rel==='preview'&&link.href)?.href;
      if(url){usedImageUrls.add(url);image.src=url;}
     })
