@@ -4,9 +4,23 @@ function route(){let id=location.hash.slice(1)||'home';if(!document.getElementBy
 window.addEventListener('hashchange',route);route();
 
 let deferredPrompt;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false;});
-$('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').hidden=true;});
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+const installButton=$('installBtn');
+const appIsInstalled=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+if(installButton&&!appIsInstalled())installButton.hidden=false;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(installButton)installButton.hidden=false;});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;if(installButton)installButton.hidden=true;});
+installButton?.addEventListener('click',async()=>{
+ if(deferredPrompt){
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt=null;
+  if(appIsInstalled())installButton.hidden=true;
+  return;
+ }
+ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ alert(isIOS?'Para instalar: toque em Compartilhar e depois em “Adicionar à Tela de Início”.':'Para instalar: abra o menu ⋮ do Chrome e escolha “Instalar app” ou “Adicionar à tela inicial”. Se a opção não aparecer, atualize a página e tente novamente.');
+});
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
 
 async function loadApod(){
   try{
@@ -262,7 +276,7 @@ function openUniverseArticle(id){
      const items=data.collection?.items||[];
      imageCandidates=items
       .filter(item=>item.data?.[0]?.media_type==='image')
-      .flatMap(item=>(item.links||[]).filter(link=>link.href&&(link.rel==='preview'||/\\.(jpg|jpeg|png|webp)(\\?|$)/i.test(link.href))).map(link=>link.href))
+      .flatMap(item=>(item.links||[]).filter(link=>link.href&&(link.rel==='preview'||/\.(jpg|jpeg|png|webp)(\?|$)/i.test(link.href))).map(link=>link.href))
       .filter((url,index,all)=>!usedImageUrls.has(url)&&all.indexOf(url)===index);
      tryNextPlanetImage();
     })
