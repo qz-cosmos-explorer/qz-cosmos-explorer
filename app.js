@@ -228,7 +228,7 @@ function openUniverseArticle(id){
  const facts=$('universeArticleFacts');facts.innerHTML='';topic.facts.forEach(f=>{const item=document.createElement('div');item.className='universe-fact';item.textContent=f;facts.appendChild(item);});
  const image=$('universeDialogImage'),fallback=$('universeImageFallback'),pair=$('universePlanetPair');
  image.hidden=true;image.removeAttribute('src');image.onload=null;image.onerror=null;
- fallback.hidden=false;pair.hidden=true;pair.innerHTML='';pair.className='universe-planet-pair';
+ fallback.hidden=false;fallback.style.display='';pair.hidden=true;pair.style.display='';pair.innerHTML='';pair.className='universe-planet-pair';
  $('universeImageCredit').textContent='PREPARANDO IMAGEM…';
  $('universePrev').disabled=universeFlat.indexOf(topic)===0;$('universeNext').disabled=universeFlat.indexOf(topic)===universeFlat.length-1;
  if(!universeDialog.open){
