@@ -163,3 +163,7 @@ body{background:#08090d}.stars{opacity:.12;background-image:radial-gradient(1px 
 
 .survival-mascot-face{width:auto!important;height:auto!important;top:0!important;right:0!important;background:transparent!important;border-radius:0!important}
 .survival-mascot-glint{width:4px!important;height:4px!important;top:5px!important;right:7px!important;background:#c9d2d6!important}
+
+/* Expressão triste inequívoca para o resultado sem sobrevivência */
+.survival-mascot.mood-dead .survival-mascot-face b{width:12px!important;height:7px!important;bottom:5px!important;border:2px solid #ffdb9b!important;border-bottom:0!important;border-top:2px solid #ffdb9b!important;border-radius:12px 12px 0 0!important}
+.survival-mascot.mood-dead .survival-mascot-face i:before{content:"×"!important}
