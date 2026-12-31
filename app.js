@@ -268,11 +268,7 @@ function openUniverseArticle(id){
     })
     .catch(()=>{if(requestId===universeImageRequest){image.hidden=true;orb.hidden=false;}});
   });
-     const url=candidate?.links?.find(link=>link.rel==='preview'&&link.href)?.href;
-     if(url){usedImageUrls.add(url);image.src=url;}
-    })
-    .catch(()=>{if(requestId===universeImageRequest){image.hidden=true;orb.hidden=false;}});
-  });
+
   $('universeImageCredit').textContent='ACERVO DE IMAGENS NASA · QZ COSMOS';
   return;
  }
