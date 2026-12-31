@@ -1,4 +1,4 @@
-const CACHE='qz-cosmos-v12';
+const CACHE='qz-cosmos-v13';
 const CORE=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/qz-cosmos-logo-sem-fundo.webp','./assets/fundo/nebulosa-vertical.webp','./assets/fundo/nebulosa-horizontal.webp','./assets/nasa/webb-pilares-da-criacao-mini.webp'];
 const NETWORK_FIRST=new Set(['./','./index.html','./styles.css','./app.js','./manifest.webmanifest']);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
