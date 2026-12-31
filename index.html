@@ -30,6 +30,7 @@
         <a class="feature-card gold" href="#gallery"><span class="feature-icon">✧</span><b>Galeria cósmica</b><small>Imagens astronômicas</small><span class="card-arrow">↗</span></a>
         <a class="feature-card planetarium" href="https://stellarium-web.org/"><span class="feature-icon">✺</span><b>Planetário</b><small>Explore o céu em tempo real</small><span class="card-arrow">↗</span></a>
         <a class="feature-card pink" href="#astro"><span class="feature-icon">⌖</span><b>AstroTour</b><small>Experiências QZ Cosmos</small><span class="card-arrow">↗</span></a>
+        <a class="feature-card survival" href="#survival"><span class="feature-icon">♙</span><b>Você sobreviveria?</b><small>Teste sua resistência em outros mundos</small><span class="card-arrow">↗</span></a>
       </div>
       <section class="apod-panel">
         <div class="section-head"><div><span class="eyebrow">NASA · ASTRONOMY PICTURE OF THE DAY</span><h2>Universo em destaque</h2></div><span class="live-tag">NASA</span></div>
@@ -63,6 +64,24 @@
       </div>
     </section>
 
+
+    <section id="survival" class="page survival-page">
+      <div class="survival-hero">
+        <div class="survival-hero-copy"><span class="eyebrow"><span class="pulse"></span> QZ COSMOS · SIMULADOR DE HABITABILIDADE</span><h1>Você sobreviveria <em>nesse mundo?</em></h1><p>Escolha um destino, prepare sua missão e descubra como o ambiente extraterrestre afetaria um ser humano.</p><div class="survival-hero-tags"><span>12 destinos</span><span>Dados científicos</span><span>Experiência interativa</span></div></div>
+        <div class="survival-hero-visual" aria-hidden="true"><div class="survival-planet survival-mars"></div><div class="survival-orbit"></div><span class="survival-visual-label">MISSION / 001</span></div>
+      </div>
+      <div class="survival-section-head"><div><span class="eyebrow">SELECIONE SEU DESTINO</span><h2>Qual mundo vamos explorar?</h2><p>De superfícies rochosas a gigantes gasosos e luas geladas.</p></div><span class="survival-count">12 DESTINOS</span></div>
+      <div class="survival-filters" role="group" aria-label="Filtrar destinos"><button class="survival-filter active" data-survival-filter="all" type="button">Todos</button><button class="survival-filter" data-survival-filter="planet" type="button">Planetas</button><button class="survival-filter" data-survival-filter="dwarf" type="button">Anões</button><button class="survival-filter" data-survival-filter="moon" type="button">Luas</button></div>
+      <div id="survivalDestinations" class="survival-destinations" aria-live="polite"></div>
+      <section id="survivalMission" class="survival-mission panel-section" hidden>
+        <div class="survival-mission-top"><div><span class="eyebrow">BRIEFING DA MISSÃO</span><h2 id="survivalSelectedName">—</h2><p id="survivalSelectedIntro" class="muted"></p></div><button id="survivalChange" class="outline" type="button">TROCAR DESTINO ↗</button></div>
+        <div class="survival-scene"><img id="survivalSceneImage" alt="" hidden><div id="survivalSceneOrb" class="survival-scene-orb"></div><div class="survival-scene-shade"></div><div class="survival-scene-caption"><span id="survivalSceneType">DESTINO SELECIONADO</span><b id="survivalSceneCaption">Preparando cenário…</b></div></div>
+        <div class="survival-metrics" id="survivalMetrics"></div>
+        <div class="survival-choice"><div><span class="eyebrow">CONFIGURAÇÃO DA MISSÃO</span><h3>Como você pretende chegar?</h3><p class="muted">A proteção muda radicalmente as condições de sobrevivência.</p></div><div class="survival-protection" role="group" aria-label="Escolha sua proteção"><button type="button" class="active" data-protection="none">Sem proteção</button><button type="button" data-protection="suit">Traje espacial</button><button type="button" data-protection="habitat">Habitat pressurizado</button></div><button id="survivalEvaluate" class="primary survival-evaluate" type="button">AVALIAR MINHA MISSÃO <span>↗</span></button></div>
+        <div id="survivalReport" class="survival-report" hidden aria-live="polite"><span class="eyebrow">RELATÓRIO QZ · RESULTADO DA SIMULAÇÃO</span><div class="survival-verdict"><div><small id="survivalVerdictLabel">STATUS DA MISSÃO</small><h3 id="survivalVerdict">—</h3></div><div id="survivalVerdictIcon" class="survival-verdict-icon">✦</div></div><p id="survivalReportText"></p><div id="survivalHazards" class="survival-hazards"></div><div class="survival-note" id="survivalNote"></div><button id="survivalAnother" class="outline" type="button">ESCOLHER OUTRO MUNDO ↗</button></div>
+      </section>
+      <p class="disclaimer">Experiência educativa. As avaliações são qualitativas e baseadas em condições ambientais conhecidas; não representam previsão médica nem tempo exato de sobrevivência. Trajes e habitats só protegem dentro de seus limites operacionais. Em gigantes gasosos, não existe superfície sólida para pouso convencional.</p>
+    </section>
     <section id="space" class="page">
       <div class="page-title"><span class="eyebrow">MISSÕES & SIMULAÇÕES</span><h1>Explore o <em>espaço.</em></h1><p>Entre em experiências interativas e acompanhe exploradores robóticos.</p></div>
       <a class="mission-card" href="https://eyes.nasa.gov/apps/solar-system/#/home" target="_blank" rel="noopener"><div class="mission-art solar">☉</div><div><span class="eyebrow">NASA EYES</span><h2>Sistema Solar 3D</h2><p>Viaje entre planetas, luas e missões. Explore o passado, presente e futuro.</p><b>INICIAR EXPLORAÇÃO ↗</b></div></a>
