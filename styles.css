@@ -167,3 +167,88 @@ body{background:#08090d}.stars{opacity:.12;background-image:radial-gradient(1px 
 /* Expressão triste inequívoca para o resultado sem sobrevivência */
 .survival-mascot.mood-dead .survival-mascot-face b{width:12px!important;height:7px!important;bottom:5px!important;border:2px solid #ffdb9b!important;border-bottom:0!important;border-top:2px solid #ffdb9b!important;border-radius:12px 12px 0 0!important}
 .survival-mascot.mood-dead .survival-mascot-face i:before{content:"×"!important}
+
+
+/* QZ COSMOS — relevo ilustrado dos astros do simulador */
+.survival-dest-orb,.survival-scene-orb{
+ position:relative;isolation:isolate;overflow:visible;
+ background-color:#777!important;
+}
+.survival-dest-orb.moon,.survival-scene-orb.moon{
+ background:
+ radial-gradient(ellipse at 28% 34%,#77746f 0 5%,transparent 6%),
+ radial-gradient(ellipse at 68% 26%,#77746f 0 7%,transparent 8%),
+ radial-gradient(ellipse at 60% 66%,#aaa69d 0 4%,transparent 5%),
+ radial-gradient(ellipse at 36% 72%,#6e6b66 0 8%,transparent 9%),
+ radial-gradient(ellipse at 48% 48%,#bdbab1 0 15%,transparent 16%),
+ radial-gradient(circle at 30% 24%,#f0eee6 0,#c9c6bd 43%,#898780 76%,#45464a 100%)!important;
+}
+.survival-dest-orb.moon:before,.survival-scene-orb.moon:before{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ background:
+ radial-gradient(ellipse at 24% 52%,transparent 0 7%,#77756f 8% 9%,#d0ccc2 10% 11%,transparent 12%),
+ radial-gradient(ellipse at 72% 48%,transparent 0 9%,#77746e 10% 11%,#d3cfc5 12% 13%,transparent 14%),
+ radial-gradient(ellipse at 48% 18%,transparent 0 5%,#77746e 6% 7%,transparent 8%);
+ opacity:.9;pointer-events:none
+}
+.survival-dest-orb.mars,.survival-scene-orb.mars{
+ background:
+ radial-gradient(ellipse at 48% 7%,#eee5d0 0 8%,#c9bda7 9% 12%,transparent 13%),
+ radial-gradient(ellipse at 50% 94%,#e7dfcc 0 7%,#b9aa92 8% 11%,transparent 12%),
+ radial-gradient(ellipse at 28% 48%,#713b31 0 13%,transparent 14%),
+ radial-gradient(ellipse at 67% 62%,#8a4535 0 17%,transparent 18%),
+ radial-gradient(ellipse at 44% 32%,#d98a5d 0 24%,transparent 25%),
+ radial-gradient(circle at 30% 24%,#f0b27b,#bd633e 43%,#783b2e 76%,#271b20)!important;
+}
+.survival-dest-orb.mars:before,.survival-scene-orb.mars:before{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ background:radial-gradient(ellipse at 26% 34%,transparent 0 5%,#713e34 6% 8%,transparent 9%),radial-gradient(ellipse at 72% 42%,transparent 0 7%,#713e34 8% 10%,transparent 11%),radial-gradient(ellipse at 46% 72%,transparent 0 4%,#e6a071 5% 7%,transparent 8%);
+ opacity:.8
+}
+.survival-dest-orb.mercury,.survival-scene-orb.mercury{
+ background:radial-gradient(ellipse at 65% 28%,#55524f 0 9%,transparent 10%),radial-gradient(ellipse at 34% 65%,#aaa69e 0 11%,transparent 12%),radial-gradient(ellipse at 70% 72%,#5d5a56 0 6%,transparent 7%),radial-gradient(circle at 30% 25%,#d7d2c8,#918c84 60%,#454348)!important;
+}
+.survival-dest-orb.mercury:before,.survival-scene-orb.mercury:before{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ background:radial-gradient(ellipse at 28% 40%,transparent 0 8%,#5e5a55 9% 11%,#b8b1a5 12% 13%,transparent 14%),radial-gradient(ellipse at 70% 55%,transparent 0 6%,#5b5752 7% 9%,transparent 10%);
+}
+.survival-dest-orb.venus,.survival-scene-orb.venus{
+ background:repeating-linear-gradient(155deg,transparent 0 12%,#d39b5f55 13% 16%,transparent 17% 25%),radial-gradient(circle at 30% 25%,#ffe0a8,#d29a5a 56%,#754b32)!important;
+}
+.survival-dest-orb.jupiter,.survival-scene-orb.jupiter{
+ background:radial-gradient(ellipse at 68% 55%,#b34d38 0 8%,#d58b62 9% 11%,transparent 12%),repeating-linear-gradient(0deg,#9b563d 0 9%,#e2bd8e 9% 18%,#a86c4c 18% 25%,#e7d0a9 25% 34%,#b76e4d 34% 43%)!important;
+}
+.survival-dest-orb.jupiter:before,.survival-scene-orb.jupiter:before{
+ content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(2deg,transparent 0 18%,#673d3544 19% 21%,transparent 22% 36%);filter:blur(1px)
+}
+.survival-dest-orb.saturn,.survival-scene-orb.saturn{
+ background:repeating-linear-gradient(0deg,#9c8058 0 13%,#ddc99a 13% 23%,#ad8b61 23% 34%,#e8d8b0 34% 42%,#9b7950 42% 51%)!important;
+}
+.survival-dest-orb.saturn:before,.survival-scene-orb.saturn:before{
+ content:"";position:absolute;z-index:2;left:-31%;top:28%;width:162%;height:45%;border:7px solid #d7c49a;border-left-color:#8f7958;border-right-color:#eee0bb;border-radius:50%;transform:rotate(-20deg);clip-path:inset(0 0 53% 0);filter:drop-shadow(0 1px 2px #0009);pointer-events:none
+}
+.survival-dest-orb.saturn:after,.survival-scene-orb.saturn:after{
+ content:"";position:absolute;z-index:2;left:-31%;top:28%;width:162%;height:45%;border:7px solid #d7c49a;border-left-color:#8f7958;border-right-color:#eee0bb;border-radius:50%;transform:rotate(-20deg);clip-path:inset(48% 0 0 0);filter:drop-shadow(0 1px 2px #0009);pointer-events:none
+}
+.survival-dest-orb.uranus,.survival-scene-orb.uranus{
+ background:repeating-linear-gradient(0deg,transparent 0 23%,#b9eee455 24% 27%,transparent 28% 42%),radial-gradient(circle at 30% 25%,#d9fff4,#83c9c8 58%,#286878)!important;
+}
+.survival-dest-orb.neptune,.survival-scene-orb.neptune{
+ background:repeating-linear-gradient(0deg,transparent 0 28%,#a8caff44 29% 32%,transparent 33% 46%),radial-gradient(ellipse at 63% 61%,#183b85 0 12%,transparent 13%),radial-gradient(circle at 30% 25%,#9bc5ff,#3562bd 65%,#172b69)!important;
+}
+.survival-dest-orb.pluto,.survival-scene-orb.pluto{
+ background:radial-gradient(ellipse at 38% 43%,#f1dfbd 0 23%,transparent 24%),radial-gradient(ellipse at 68% 66%,#80584a 0 12%,transparent 13%),radial-gradient(circle at 30% 25%,#e9c9a4,#a36d55 65%,#59413b)!important;
+}
+.survival-dest-orb.ceres,.survival-scene-orb.ceres{
+ background:radial-gradient(ellipse at 28% 60%,#5b5a55 0 9%,transparent 10%),radial-gradient(ellipse at 68% 35%,#aaa79e 0 7%,transparent 8%),radial-gradient(circle at 30% 25%,#d0cdc4,#77756e 65%,#3d3d3b)!important;
+}
+.survival-dest-orb.europa,.survival-scene-orb.europa{
+ background:repeating-linear-gradient(135deg,transparent 0 17%,#754e3d88 18% 19%,transparent 20% 34%),radial-gradient(circle at 30% 25%,#f0d5a4,#a87955 65%,#4c3a36)!important;
+}
+.survival-dest-orb.titan,.survival-scene-orb.titan{
+ background:radial-gradient(ellipse at 65% 64%,#80502d 0 12%,transparent 13%),radial-gradient(ellipse at 34% 43%,#f1d18c 0 15%,transparent 16%),radial-gradient(circle at 30% 25%,#edc16f,#a66a32 65%,#55351f)!important;
+}
+.survival-dest-orb:after,.survival-scene-orb:after{pointer-events:none}
+.survival-dest-orb.saturn:after,.survival-scene-orb.saturn:after{z-index:3}
+.survival-dest-orb.saturn{box-shadow:inset -17px -12px 22px #0009,inset 7px 5px 13px #ffffff2b,0 0 32px #ffffff16!important}
+.survival-scene-orb.saturn{box-shadow:inset -28px -20px 35px #0009,0 0 65px #c9a96a44}
