@@ -397,21 +397,32 @@ renderUniverseLibrary();
    else{title='Habitat altamente especializado';body='Um habitat precisaria resistir a condições ambientais extremas e manter suporte de vida independente. Mesmo com uma estrutura protegida, este destino exigiria engenharia muito além de uma instalação habitável convencional.';}
   }
   const oldMascot=$('survivalMascot');if(oldMascot)oldMascot.remove();
+  const easySuit=['moon','mars','mercury','pluto','ceres','europa'].includes(selected.id);
+  const habitatOK=['moon','mars','pluto','ceres','europa','titan'].includes(selected.id);
   const mascotMood = gas || protection==='none' ? 'dead' :
-   protection==='suit' ? (['moon','mars','mercury','pluto','ceres','europa'].includes(selected.id) ? 'awkward' : 'worried') :
-   (['moon','mars','pluto','ceres','europa','titan'].includes(selected.id) ? 'happy' : 'awkward');
-  const mascotJokes = {
-   dead: gas ? 'É lindo… mas alguém me explica onde fica o chão? 😵' : 'Eu tinha um plano… só esqueci a parte de respirar.',
-   awkward: protection==='suit' ?
-    'Dá pra ficar um pouquinho! Mas já deixa a nave ligada, por favor.' :
-    'Com esse habitat até dá… mas quero manual, equipe e botão de emergência.',
-   worried: 'Meu traje pediu demissão antes de mim. Melhor voltar com tecnologia reforçada!',
-   happy: 'Tem ar, tem abrigo e suporte de vida? Já estou chamando isso de lar! 🚀'
+   protection==='suit' ? (easySuit ? 'awkward' : 'worried') :
+   (habitatOK ? 'happy' : 'awkward');
+  const jokes = {
+   moon:{dead:'A Lua é pertinho… pena que meu plano de voltar era só pular bem alto. 🌑',suit:'Um pulinho pequeno para mim… uma caminhada enorme de volta à nave. 😅',habitat:'Gravidade baixinha, vista gigante! Só não me deixem perder a chave do módulo. 🌕'},
+   mars:{dead:'Marte tem água congelada, eu tenho dois segundos de arrependimento. 🔴',suit:'O traje segura a onda, mas essa poeira marciana vai entrar até na minha marmita.',habitat:'Primeiro imóvel em Marte! Aceito pagamento em batatas e uma boa estufa. 🥔'},
+   venus:{dead:'A vista é infernal. Literalmente. Acho que virei jantar antes do café. 🔥',suit:'Meu traje acabou de pedir transferência para um planeta menos… forno.',habitat:'Aqui o ar é um inimigo e o calor é outro. Quero um habitat que seja praticamente uma nave!'},
+   mercury:{dead:'Tão perto do Sol que esqueci o protetor… e todo o resto. ☀️',suit:'Dia de derreter, noite de congelar. Meu traje precisa trabalhar em dois turnos!',habitat:'Uma base subterrânea seria chique. Na superfície, esse termostato enlouquece.'},
+   jupiter:{dead:'Júpiter não tem chão! Estou procurando o botão de parar de cair! 😵',suit:'Sem solo, sem passeio. Meu traje não veio com modo balão atmosférico!',habitat:'Morar aqui? Só numa estação voadora. E alguém avisa que a previsão é tempestade gigante.'},
+   saturn:{dead:'Os anéis são maravilhosos… mas não servem de pista de pouso! 💍',suit:'Eu trouxe traje espacial, não equipamento de mergulho nas nuvens. Cadê a saída?',habitat:'Uma estação flutuante com vista para os anéis? Aí sim, mas quero janela reforçada!'},
+   uranus:{dead:'Urano é gelado, inclinado e não tem chão. Minha dignidade também está girando. 🥶',suit:'Meu traje está tremendo mais que vara verde. Bora voltar antes que vire picolé!',habitat:'Base superisolada, aquecimento em dobro e chá quente sem fim. Fechado?'},
+   neptune:{dead:'Ventos supersônicos e nenhum chão. Até meu cabelo imaginário saiu voando! 💨',suit:'Esse vento não é brisa, é o planeta tentando me despachar!',habitat:'Só fico numa fortaleza pressurizada. E com previsão do tempo atualizada a cada segundo.'},
+   pluto:{dead:'Plutão é pequeno, mas meu problema aqui é tamanho família: cadê o oxigênio? 🧊',suit:'O traje aguenta a visita, mas trouxe casaco? Não? Então visita expressa!',habitat:'Uma casinha aquecida no fim do Sistema Solar. Só preciso de um cobertor do tamanho da órbita.'},
+   ceres:{dead:'Ceres parece tranquilo… até lembrar que o ar ficou lá na Terra. 😬',suit:'Gravidade fraquinha: um salto e vou parar no próximo compromisso orbital!',habitat:'Base compacta, água bem aproveitada e saltinhos em câmera lenta. Gostei daqui!'},
+   europa:{dead:'Eu queria conhecer o oceano de Europa, não virar picolé na tampa! 🧊',suit:'Radiação de Júpiter no currículo? Melhor uma caminhada curtinha e protegida.',habitat:'Um habitat blindado sobre um oceano alienígena. Só não me chamem para um mergulho sem submarino!'},
+   titan:{dead:'Titã tem lagos, mas são de metano. Trouxe toalha e esqueci o pulmão! 😵',suit:'A atmosfera é densa, mas não dá para respirar. Meu traje continua sendo VIP.',habitat:'Chuva de metano pela janela? Exótico! Só mantenham o aquecimento ligado e o combustível longe da cozinha.'}
   };
+  const joke = gas ? jokes[selected.id].dead :
+   protection==='none' ? jokes[selected.id].dead :
+   protection==='suit' ? jokes[selected.id].suit : jokes[selected.id].habitat;
   const mascot=document.createElement('div');mascot.id='survivalMascot';
   mascot.className='survival-mascot mood-'+mascotMood;
   mascot.innerHTML='<div class="survival-mascot-figure" aria-hidden="true"><div class="survival-mascot-helmet"><span class="survival-mascot-face"><i></i><i></i><b></b></span><span class="survival-mascot-glint"></span></div><div class="survival-mascot-body"><b>QZ</b></div><div class="survival-mascot-boot left"></div><div class="survival-mascot-boot right"></div></div><div class="survival-mascot-caption"><strong>Tripulante 01 · QZ</strong><span></span></div>';
-  mascot.querySelector('.survival-mascot-caption span').textContent=mascotJokes[mascotMood];
+  mascot.querySelector('.survival-mascot-caption span').textContent=joke;
   $('survivalVerdict').parentElement.parentElement.insertAdjacentElement('afterend',mascot);
   $('survivalVerdict').textContent=title;$('survivalReportText').textContent=body;$('survivalNote').textContent=note;
   $('survivalHazards').innerHTML=selected.hazards.map(h=>'<div class="survival-hazard">⚠ '+h+'</div>').join('');
