@@ -105,3 +105,11 @@ body{background:#08090d}.stars{opacity:.12;background-image:radial-gradient(1px 
 .universe-dwarf-gallery{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:26px 14px 32px;width:100%}
 .universe-dwarf-gallery .universe-planet-figure figcaption{font-size:clamp(.55rem,1.5vw,.76rem);letter-spacing:.04em;margin-top:12px}
 @media(max-width:520px){.universe-planet-pair{gap:8px;padding:24px 12px 28px}.universe-planet-orb{width:clamp(112px,35vw,170px)}.universe-planet-figure figcaption{font-size:.76rem;letter-spacing:.1em}.universe-dwarf-gallery{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.universe-dwarf-gallery .universe-planet-orb{width:clamp(64px,19vw,92px)}}
+
+/* Galeria planetária: respeita hidden mesmo quando componentes usam display:grid/block. */
+.universe-planet-pair[hidden],.universe-planet-photo[hidden],.universe-planet-orb[hidden]{display:none!important}
+.universe-planet-photo{display:block;width:100%;height:clamp(150px,28vw,290px);object-fit:contain;border-radius:12px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+.universe-planet-figure{display:grid;justify-items:center;align-content:center}
+.universe-planet-figure .universe-planet-orb{grid-row:1;grid-column:1}
+.universe-planet-figure .universe-planet-photo{grid-row:1;grid-column:1}
+@media(max-width:520px){.universe-planet-photo{height:clamp(125px,37vw,190px)}}
