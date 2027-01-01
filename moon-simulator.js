@@ -103,6 +103,20 @@
   ctx.save();ctx.beginPath();ctx.arc(center,center,radius,0,Math.PI*2);
   ctx.strokeStyle='rgba(232,220,190,.38)';ctx.lineWidth=2;ctx.stroke();ctx.restore();
  }
+ function updateOrbit(a){
+  const orbit=document.querySelector('.moon-lab-orbit');
+  const marker=document.querySelector('.moon-orbit-moon');
+  if(!orbit||!marker)return;
+  const box=orbit.getBoundingClientRect();
+  const cx=box.width/2,cy=box.height/2;
+  // Lua nova fica na direção do Sol; a cheia fica no lado oposto.
+  // O marcador percorre a órbita usando exatamente a idade lunar do simulador.
+  const radius=Math.min(77.5,box.width/2-24,box.height/2-25);
+  const angle=(2*Math.PI*a/period);
+  marker.style.left=(cx+Math.cos(angle)*radius)+'px';
+  marker.style.top=(cy-Math.sin(angle)*radius)+'px';
+  marker.setAttribute('aria-label','Lua na posição orbital correspondente à fase selecionada');
+ }
  function render(){
   age=clamp(Number(ageInput.value)||0,0,period);
   let fraction=(1-Math.cos(2*Math.PI*age/period))/2;
@@ -115,7 +129,7 @@
   illuminationValue.textContent=illumination+'%';
   phaseValue.textContent=phase;
   status.textContent=phase+' · '+illumination+'% iluminada'+(liveMode?' · Agora: '+localDateTimeString(referenceDate):'');
-  drawMoon(age);
+  drawMoon(age);\n  updateOrbit(age);
   ageInput.setAttribute('aria-valuetext',ageValue.textContent);
  }
  function stopAnimation(){
