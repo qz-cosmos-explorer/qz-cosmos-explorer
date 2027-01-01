@@ -1,5 +1,5 @@
 /* QZ COSMOS — Simulador de fases da Lua.
-   Textura baseada na fotografia lunar autoral da galeria QZ Cosmos. */
+   Textura global LROC/NASA LRO, projetada em uma esfera 3D por canvas. */
 (()=>{
  const canvas=document.getElementById('qzMoonCanvas');
  if(!canvas)return;
@@ -24,19 +24,18 @@
  let textureReady=false;
  const textureCanvas=document.createElement('canvas');
  const textureCtx=textureCanvas.getContext('2d',{willReadFrequently:true});
- let texturePixels=null,textureSize=0;
+ let texturePixels=null,textureWidth=0,textureHeight=0;
+ texture.crossOrigin='anonymous';
  texture.onload=()=>{
-  const s=canvas.width;
-  textureCanvas.width=s;textureCanvas.height=s;
-  const iw=texture.naturalWidth,ih=texture.naturalHeight;
-  // Enquadra a fotografia original sem deformar o disco lunar.
-  const scale=Math.min(iw,ih),sx=(iw-scale)/2,sy=(ih-scale)/2;
-  textureCtx.drawImage(texture,sx,sy,scale,scale,0,0,s,s);
-  texturePixels=textureCtx.getImageData(0,0,s,s).data;
-  textureSize=s;textureReady=true;render();
+  textureCanvas.width=texture.naturalWidth;
+  textureCanvas.height=texture.naturalHeight;
+  textureCtx.drawImage(texture,0,0);
+  texturePixels=textureCtx.getImageData(0,0,textureCanvas.width,textureCanvas.height).data;
+  textureWidth=textureCanvas.width;textureHeight=textureCanvas.height;
+  textureReady=true;render();
  };
- texture.onerror=()=>{status.textContent='Textura fotográfica indisponível · usando relevo lunar ilustrativo';render();};
- texture.src='assets/galeria/lua-cheia-dezembro.webp';
+ texture.onerror=()=>{status.textContent='Mapa lunar indisponível · usando relevo lunar ilustrativo';render();};
+ texture.src='https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_2k.jpg';
  const phaseName=a=>{
   const p=a/period;
   if(p<.035||p>.965)return 'Lua nova';
@@ -50,7 +49,7 @@
  };
  const formatDate=d=>d.toISOString().slice(0,10);
  function drawMoon(a){
-  const size=canvas.width,center=size/2,radius=size*.405;
+  const size=canvas.width,center=size/2,radius=size*.455;
   const output=ctx.createImageData(size,size),data=output.data;
   const angle=2*Math.PI*a/period;
   const sx=Math.sin(angle),sz=-Math.cos(angle);
@@ -63,8 +62,14 @@
    const limb=Math.sqrt(Math.max(0,1-rr));
    const i=(y*size+x)*4;
    let red,green,blue;
-   if(textureReady&&textureSize===size){
-    const ti=(y*size+x)*4;
+   if(textureReady&&textureWidth>0&&textureHeight>0){
+    // Projeção equiretangular: cada ponto da esfera consulta sua longitude e latitude.
+    const longitude=Math.atan2(nx,nz);
+    const latitude=Math.asin(clamp(ny,-1,1));
+    const u=((longitude/(2*Math.PI)+.5)*textureWidth)|0;
+    const v=clamp(((.5-latitude/Math.PI)*textureHeight)|0,0,textureHeight-1);
+    const tx=clamp(u,0,textureWidth-1);
+    const ti=(v*textureWidth+tx)*4;
     // A fotografia fornece crateras, raios e mares; a iluminação segue a fase.
     const factor=dot>0?(.10+.90*clamp(dot*.82+.22,0,1))*(.76+.24*limb):.075;
     red=texturePixels[ti]*factor;
