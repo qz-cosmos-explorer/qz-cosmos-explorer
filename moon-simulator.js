@@ -16,6 +16,7 @@
  const utcToday=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate(),12);
  let age=((utcToday-knownNewMoon)/86400000)%period;
  if(age<0)age+=period;
+ const todayAge=age;
  let animation=null;
  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
  const phaseName=a=>{
@@ -98,7 +99,7 @@
   stopAnimation();dateInput.dataset.manual='false';ageInput.value=Number(button.dataset.qzMoonPhase);render();
  }));
  document.getElementById('qzMoonReset')?.addEventListener('click',()=>{
-  stopAnimation();dateInput.dataset.manual='false';ageInput.value=age.toFixed(2);render();
+  stopAnimation();dateInput.dataset.manual='false';ageInput.value=todayAge.toFixed(2);render();
  });
  document.getElementById('qzMoonPlay')?.addEventListener('click',()=>{
   if(animation!==null){stopAnimation();return;}
