@@ -252,3 +252,33 @@ body{background:#08090d}.stars{opacity:.12;background-image:radial-gradient(1px 
 .survival-dest-orb.saturn:after,.survival-scene-orb.saturn:after{z-index:3}
 .survival-dest-orb.saturn{box-shadow:inset -17px -12px 22px #0009,inset 7px 5px 13px #ffffff2b,0 0 32px #ffffff16!important}
 .survival-scene-orb.saturn{box-shadow:inset -28px -20px 35px #0009,0 0 65px #c9a96a44}
+
+
+/* QZ COSMOS — Laboratório de fases da Lua */
+.moon-lab{padding:18px;margin:18px 0 28px;border-color:#c7a65b88;background:linear-gradient(145deg,#15131bfa,#0d0e13f2);box-shadow:0 14px 45px #0005}
+.moon-lab-brand{display:flex;align-items:center;gap:12px;padding:0 0 15px;border-bottom:1px solid #c7a65b35}
+.moon-lab-mark{width:48px;height:48px;flex:none;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:600 15px 'Space Grotesk';letter-spacing:1px;box-shadow:0 0 18px #e7c77d18}
+.moon-lab-brand b,.moon-lab-brand small{display:block}.moon-lab-brand b{font:600 11px 'Space Grotesk';letter-spacing:1.2px;color:var(--gold);margin:3px 0}.moon-lab-brand small{font-size:10px;line-height:1.5;color:var(--muted)}
+.moon-lab-heading{padding:19px 0 8px}.moon-lab-heading h2{font:600 clamp(22px,5vw,29px) 'Space Grotesk';margin:7px 0}.moon-lab-heading p{font-size:12px;line-height:1.7;color:#b9b5bc;max-width:650px}
+.moon-lab-visual{display:grid;grid-template-columns:1fr;gap:14px;align-items:center;padding:14px 0}
+.moon-lab-moon-wrap{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0}.moon-lab-moon-wrap canvas{display:block;width:min(74vw,300px);height:auto;filter:drop-shadow(0 0 24px #d8dce322)}
+.moon-lab-status{font:600 12px 'Space Grotesk';color:var(--gold);text-align:center}
+.moon-lab-orbit{position:relative;min-height:210px;display:grid;place-items:center;overflow:hidden;border:1px solid #c7a65b22;border-radius:7px;background:radial-gradient(ellipse at center,#17202b88,transparent 70%)}
+.moon-orbit-ring{width:155px;height:155px;border:1px solid #8292a455;border-radius:50%;position:absolute}
+.moon-earth{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#78a7c9,#23415d 72%);font-size:0;box-shadow:0 0 18px #6296c544;z-index:1}
+.moon-orbit-moon{position:absolute;width:15px;height:15px;border-radius:50%;background:linear-gradient(90deg,#30343a 50%,#e5e1d7 51%);top:calc(50% - 84px);left:calc(50% - 7px);box-shadow:0 0 8px #fff3}
+.moon-orbit-sun{position:absolute;right:10%;top:45%;font-size:29px;color:#e7c77d;text-shadow:0 0 15px #e7c77d66}.moon-orbit-sun small{display:block;font-size:8px;text-align:center;letter-spacing:1px}.moon-orbit-caption{position:absolute;bottom:10px;font-size:9px;color:var(--muted)}
+.moon-lab-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:5px 0 18px}
+.moon-lab-metrics>div{padding:12px 9px;background:#1a1a20;border:1px solid #c7a65b33;border-radius:6px;min-width:0}
+.moon-lab-metrics small,.moon-lab-metrics b{display:block}.moon-lab-metrics small{font-size:8px;letter-spacing:.7px;color:var(--muted)}.moon-lab-metrics b{font:600 clamp(12px,3.3vw,17px) 'Space Grotesk';color:var(--gold);margin-top:6px;overflow-wrap:anywhere}
+.moon-lab-controls{padding:16px;background:#0b0c10aa;border:1px solid #c7a65b35;border-radius:7px}
+.moon-lab-control-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.moon-lab-control-head label,.moon-lab-date label{font:600 12px 'Space Grotesk';color:var(--text)}.moon-lab-control-head output{font-size:11px;color:var(--gold)}
+#qzMoonAge{width:100%;margin:18px 0 4px;accent-color:#d5b76e;cursor:pointer}
+.moon-lab-range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:9px}
+.moon-lab-date{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}.moon-lab-date input{width:150px;max-width:48%;padding:10px;background:#17171d;color:var(--text);border:1px solid #65563b;border-radius:5px;font:12px 'DM Sans'}
+.moon-lab-presets{margin-top:20px}.moon-lab-presets>span{display:block;color:var(--muted);font-size:10px;margin-bottom:9px}.moon-lab-presets>div{display:flex;gap:7px;flex-wrap:wrap}.moon-lab-presets button{padding:9px 11px;border:1px solid #c7a65b66;border-radius:4px;background:#17171d;color:#e6ce91;font:11px 'DM Sans';cursor:pointer}
+.moon-lab-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.moon-lab-actions button{flex:1;min-width:130px;justify-content:center}
+.moon-lab-explain{padding:15px 2px 2px}.moon-lab-explain>b{font:600 13px 'Space Grotesk';color:var(--gold)}.moon-lab-explain p{font-size:11px;line-height:1.7;color:#c1bdc3}.moon-lab-explain small{display:block;font-size:9px;line-height:1.6;color:#918b9d}
+.moon-lab-section-head{margin-top:30px}.moon-lab-section-head p{font-size:11px;color:var(--muted);line-height:1.5;margin-top:5px}
+@media(min-width:650px){.moon-lab{padding:24px}.moon-lab-visual{grid-template-columns:1fr 1fr;gap:24px;padding:20px 5%}.moon-lab-moon-wrap canvas{width:min(100%,320px)}.moon-lab-orbit{min-height:270px}.moon-orbit-ring{width:190px;height:190px}.moon-orbit-moon{top:calc(50% - 102px)}}
+@media(max-width:390px){.moon-lab{padding:13px}.moon-lab-metrics small{font-size:7px}.moon-lab-metrics>div{padding:10px 6px}.moon-lab-date{align-items:flex-start;flex-direction:column}.moon-lab-date input{max-width:100%;width:100%}.moon-lab-actions{flex-direction:column}}
