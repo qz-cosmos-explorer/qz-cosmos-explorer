@@ -65,7 +65,7 @@
    if(textureReady&&textureWidth>0&&textureHeight>0){
     // Projeção equiretangular: cada ponto da esfera consulta sua longitude e latitude.
     const longitude=Math.atan2(nx,nz);
-    const latitude=Math.asin(clamp(ny,-1,1));
+    const latitude=Math.asin(clamp(-ny,-1,1));
     const u=((longitude/(2*Math.PI)+.5)*textureWidth)|0;
     const v=clamp(((.5-latitude/Math.PI)*textureHeight)|0,0,textureHeight-1);
     const tx=clamp(u,0,textureWidth-1);
