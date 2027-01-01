@@ -132,7 +132,7 @@
   const [year,month,day]=dateInput.value.split('-').map(Number);
   referenceDate=new Date(year,month-1,day,12,0,0,0);
   age=lunarAgeAt(referenceDate);
-  ageInput.value=age.toFixed(2);render();
+  ageInput.value=age.toFixed(6);render();
  });
  document.querySelectorAll('[data-qz-moon-phase]').forEach(button=>button.addEventListener('click',()=>{
   liveMode=false;ephemerisMode=false;stopAnimation();ageInput.value=Number(button.dataset.qzMoonPhase);render();
@@ -144,7 +144,7 @@
   referenceDate=new Date();
   liveMode=true;ephemerisMode=true;
   age=lunarAgeAt(referenceDate);
-  ageInput.value=age.toFixed(2);
+  ageInput.value=age.toFixed(6);
   dateInput.value=localDateString(referenceDate);
   render();
  });
@@ -163,7 +163,7 @@
   };
   animation=requestAnimationFrame(step);
  });
- ageInput.value=age.toFixed(2);
+ ageInput.value=age.toFixed(6);
  dateInput.value=localDateString(referenceDate);
  render();
 })();
