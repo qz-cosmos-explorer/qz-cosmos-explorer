@@ -155,19 +155,59 @@ $('geoLocate')?.addEventListener('click',()=>{if(!navigator.geolocation){$('skyL
 $('skyFilter')?.addEventListener('change',renderSky);$('equipmentFilter')?.addEventListener('change',renderSky);
 setInterval(()=>{if(skyObserver)renderSky();},60000);
 
-// Curiosidade diária determinística por data local; conteúdo editorial com fontes institucionais.
+// Curiosidade diária determinística por data local; texto, imagem e cartão usam o mesmo tema.
 const FACTS=[
- ['Olhamos para o passado','A luz do Sol leva cerca de 8 minutos e 20 segundos para chegar à Terra. A luz de galáxias distantes pode viajar bilhões de anos antes de alcançar nossos telescópios.','NASA — Imagine the Universe','https://imagine.gsfc.nasa.gov/'],
- ['Júpiter tem uma família de luas','As quatro maiores luas de Júpiter — Io, Europa, Ganimedes e Calisto — foram observadas por Galileu em 1610. Cada uma possui características geológicas muito diferentes.','NASA — Jupiter','https://science.nasa.gov/jupiter/'],
- ['O Webb observa em infravermelho','O Telescópio Espacial James Webb foi projetado para observar principalmente no infravermelho, ajudando a estudar galáxias antigas, atmosferas de exoplanetas e regiões de formação estelar.','NASA — James Webb Space Telescope','https://science.nasa.gov/mission/webb/'],
- ['A Via Láctea é uma galáxia barrada','O Sol está localizado no disco da Via Láctea, a dezenas de milhares de anos-luz do centro galáctico. A galáxia contém centenas de bilhões de estrelas.','NASA — Milky Way','https://science.nasa.gov/universe/galaxies/'],
- ['Estrelas de nêutrons são extremas','O núcleo remanescente de algumas estrelas massivas pode ficar tão compacto que a matéria passa a ser dominada por nêutrons.','NASA — Neutron Stars','https://science.nasa.gov/universe/stars/neutron-stars/'],
- ['A Lua se afasta lentamente','A interação de marés faz a Lua se afastar da Terra em média alguns centímetros por ano, medida com refletores deixados por missões Apollo.','NASA — Moon Facts','https://science.nasa.gov/moon/facts/'],
- ['Andrômeda é nossa grande vizinha','A Galáxia de Andrômeda é a grande galáxia espiral mais próxima da Via Láctea e pertence ao mesmo Grupo Local.','NASA — Andromeda Galaxy','https://science.nasa.gov/universe/galaxies/']
+ ['Olhamos para o passado','A luz do Sol leva cerca de 8 minutos e 20 segundos para chegar à Terra. A luz de galáxias distantes pode viajar bilhões de anos antes de alcançar nossos telescópios.','NASA — Imagine the Universe','https://imagine.gsfc.nasa.gov/','deep field galaxies NASA Hubble'],
+ ['Júpiter tem uma família de luas','As quatro maiores luas de Júpiter — Io, Europa, Ganimedes e Calisto — foram observadas por Galileu em 1610. Cada uma possui características geológicas muito diferentes.','NASA — Jupiter','https://science.nasa.gov/jupiter/','Jupiter four Galilean moons Io Europa Ganymede Callisto NASA'],
+ ['O Webb observa em infravermelho','O Telescópio Espacial James Webb foi projetado para observar principalmente no infravermelho, ajudando a estudar galáxias antigas, atmosferas de exoplanetas e regiões de formação estelar.','NASA — James Webb Space Telescope','https://science.nasa.gov/mission/webb/','James Webb Space Telescope infrared nebula NASA'],
+ ['A Via Láctea é uma galáxia barrada','O Sol está localizado no disco da Via Láctea, a dezenas de milhares de anos-luz do centro galáctico. A galáxia contém centenas de bilhões de estrelas.','NASA — Milky Way','https://science.nasa.gov/universe/galaxies/','Milky Way barred spiral galaxy NASA'],
+ ['Estrelas de nêutrons são extremas','O núcleo remanescente de algumas estrelas massivas pode ficar tão compacto que a matéria passa a ser dominada por nêutrons.','NASA — Neutron Stars','https://science.nasa.gov/universe/stars/neutron-stars/','neutron star pulsar NASA'],
+ ['A Lua se afasta lentamente','A interação de marés faz a Lua se afastar da Terra em média alguns centímetros por ano, medida com refletores deixados por missões Apollo.','NASA — Moon Facts','https://science.nasa.gov/moon/facts/','NASA Moon full disk Apollo lunar surface'],
+ ['Andrômeda é nossa grande vizinha','A Galáxia de Andrômeda é a grande galáxia espiral mais próxima da Via Láctea e pertence ao mesmo Grupo Local.','NASA — Andromeda Galaxy','https://science.nasa.gov/universe/galaxies/','Andromeda galaxy M31 NASA Hubble']
 ];
-function loadDailyFact(){const day=Math.floor(Date.now()/86400000),f=FACTS[((day%FACTS.length)+FACTS.length)%FACTS.length];$('factTitle').textContent=f[0];$('factText').textContent=f[1];$('factSource').textContent=`Fonte: ${f[2]}`;const share=`${f[0]}\n\n${f[1]}\n\nFonte: ${f[2]} — ${f[3]}\n\nQZ Cosmos Explorer`; $('shareWhatsApp').onclick=()=>window.open(`https://wa.me/?text=${encodeURIComponent(share)}`,'_blank','noopener');$('shareFact').onclick=async()=>{if(navigator.share){try{await navigator.share({title:f[0],text:share,url:f[3]});}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(share);$('shareFact').textContent='TEXTO COPIADO';}};}
+let dailyFactImageRequest=0;
+async function loadDailyFactImage(f){
+ const image=$('factImage');if(!image)return;
+ const request=++dailyFactImageRequest;
+ image.alt='Imagem relacionada: '+f[0];
+ image.dataset.ready='false';
+ try{
+  const response=await fetch('https://images-api.nasa.gov/search?q='+encodeURIComponent(f[4])+'&media_type=image&page_size=30');
+  if(!response.ok)throw new Error('NASA Image Library indisponível');
+  const data=await response.json();
+  if(request!==dailyFactImageRequest)return;
+  const terms=f[4].toLowerCase().split(/\\s+/).filter(t=>t.length>3);
+  const ranked=(data.collection?.items||[]).map(item=>{
+   const title=(item.data?.[0]?.title||'').toLowerCase();
+   const description=(item.data?.[0]?.description||'').toLowerCase();
+   const score=terms.reduce((n,t)=>n+(title.includes(t)?3:description.includes(t)?1:0),0);
+   return {url:item.links?.find(link=>link.rel==='preview'&&link.href)?.href,score,title};
+  }).filter(item=>item.url).sort((x,y)=>y.score-x.score);
+  if(!ranked.length)throw new Error('Nenhuma imagem relacionada encontrada');
+  const candidate=ranked[0];
+  await new Promise((resolve,reject)=>{
+   image.onload=()=>{image.dataset.ready='true';resolve();};
+   image.onerror=()=>reject(new Error('Falha ao carregar imagem'));
+   image.src=candidate.url;
+  });
+  if(request===dailyFactImageRequest)image.alt=candidate.title||('Imagem relacionada: '+f[0]);
+ }catch(error){
+  if(request===dailyFactImageRequest){
+   image.dataset.ready='false';image.alt='Imagem temática indisponível para: '+f[0];image.hidden=true;
+  }
+ }
+}
+function loadDailyFact(){
+ const day=Math.floor(Date.now()/86400000),f=FACTS[((day%FACTS.length)+FACTS.length)%FACTS.length];
+ const image=$('factImage');if(image)image.hidden=false;
+ $('factTitle').textContent=f[0];$('factText').textContent=f[1];$('factSource').textContent=`Fonte: ${f[2]}`;
+ loadDailyFactImage(f);
+ const share=`${f[0]}\\n\\n${f[1]}\\n\\nFonte: ${f[2]} — ${f[3]}\\n\\nQZ Cosmos Explorer`;
+ $('shareWhatsApp').onclick=()=>window.open(`https://wa.me/?text=${encodeURIComponent(share)}`,'_blank','noopener');
+ $('shareFact').onclick=async()=>{if(navigator.share){try{await navigator.share({title:f[0],text:share,url:f[3]});}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(share);$('shareFact').textContent='TEXTO COPIADO';}};
+}
 loadDailyFact();
-$('makeFactCard')?.addEventListener('click',async()=>{const button=$('makeFactCard');button.disabled=true;button.textContent='GERANDO…';try{const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;const ctx=canvas.getContext('2d');ctx.fillStyle='#08090d';ctx.fillRect(0,0,1080,1350);const img=new Image();img.src='assets/nasa/webb-pilares-da-criacao.webp';await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});const scale=Math.max(1080/img.width,650/img.height),w=img.width*scale,h=img.height*scale;ctx.drawImage(img,(1080-w)/2,(650-h)/2,w,h);const gradient=ctx.createLinearGradient(0,600,0,1350);gradient.addColorStop(0,'rgba(8,9,13,0.15)');gradient.addColorStop(.22,'rgba(8,9,13,0.96)');gradient.addColorStop(1,'#08090d');ctx.fillStyle=gradient;ctx.fillRect(0,560,1080,790);ctx.fillStyle='#d8b96e';ctx.font='600 30px Arial';ctx.letterSpacing='8px';ctx.fillText('QZ COSMOS  /  CURIOSIDADE DO DIA',70,760);ctx.fillStyle='#f4f1e9';ctx.font='bold 58px Arial';let y=865;const wrap=(text,max)=>{const words=text.split(' '),lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);return lines;};for(const line of wrap($('factTitle').textContent,930)){ctx.fillText(line,70,y);y+=72;}ctx.fillStyle='#c4c0c6';ctx.font='34px Arial';y+=28;for(const line of wrap($('factText').textContent,930)){ctx.fillText(line,70,y);y+=48;}ctx.fillStyle='#d8b96e';ctx.font='24px Arial';ctx.fillText($('factSource').textContent,70,1255);ctx.fillStyle='#8c8790';ctx.font='22px Arial';ctx.fillText('O INFINITO COMEÇA COM UM OLHAR.',70,1305);canvas.toBlob(blob=>{if(!blob)throw new Error('Não foi possível gerar a imagem.');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='qz-cosmos-curiosidade-4x5.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);},'image/png');button.textContent='CARTÃO GERADO';}catch(e){console.error(e);button.textContent='ERRO AO GERAR';}finally{button.disabled=false;setTimeout(()=>button.textContent='GERAR CARTÃO 4:5',2500);}});
+$('makeFactCard')?.addEventListener('click',async()=>{const button=$('makeFactCard');button.disabled=true;button.textContent='GERANDO…';try{const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;const ctx=canvas.getContext('2d');ctx.fillStyle='#08090d';ctx.fillRect(0,0,1080,1350);const dailyImage=$('factImage');if(!dailyImage||dailyImage.hidden||dailyImage.dataset.ready!=='true')throw new Error('A imagem correspondente à curiosidade ainda não está disponível. Aguarde o carregamento e tente novamente.');const img=new Image();img.crossOrigin='anonymous';img.src=dailyImage.currentSrc||dailyImage.src;await new Promise((resolve,reject)=>{if(img.complete&&img.naturalWidth){resolve();return;}img.onload=resolve;img.onerror=reject;});const scale=Math.max(1080/img.width,650/img.height),w=img.width*scale,h=img.height*scale;ctx.drawImage(img,(1080-w)/2,(650-h)/2,w,h);const gradient=ctx.createLinearGradient(0,600,0,1350);gradient.addColorStop(0,'rgba(8,9,13,0.15)');gradient.addColorStop(.22,'rgba(8,9,13,0.96)');gradient.addColorStop(1,'#08090d');ctx.fillStyle=gradient;ctx.fillRect(0,560,1080,790);ctx.fillStyle='#d8b96e';ctx.font='600 30px Arial';ctx.letterSpacing='8px';ctx.fillText('QZ COSMOS  /  CURIOSIDADE DO DIA',70,760);ctx.fillStyle='#f4f1e9';ctx.font='bold 58px Arial';let y=865;const wrap=(text,max)=>{const words=text.split(' '),lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);return lines;};for(const line of wrap($('factTitle').textContent,930)){ctx.fillText(line,70,y);y+=72;}ctx.fillStyle='#c4c0c6';ctx.font='34px Arial';y+=28;for(const line of wrap($('factText').textContent,930)){ctx.fillText(line,70,y);y+=48;}ctx.fillStyle='#d8b96e';ctx.font='24px Arial';ctx.fillText($('factSource').textContent,70,1255);ctx.fillStyle='#8c8790';ctx.font='22px Arial';ctx.fillText('O INFINITO COMEÇA COM UM OLHAR.',70,1305);canvas.toBlob(blob=>{if(!blob)throw new Error('Não foi possível gerar a imagem.');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='qz-cosmos-curiosidade-4x5.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);},'image/png');button.textContent='CARTÃO GERADO';}catch(e){console.error(e);button.textContent='ERRO AO GERAR';}finally{button.disabled=false;setTimeout(()=>button.textContent='GERAR CARTÃO 4:5',2500);}});
 
 // Enciclopédia expandida QZ Cosmos — capítulos editoriais com imagens da NASA.
 const UNIVERSE_LIBRARY=[
