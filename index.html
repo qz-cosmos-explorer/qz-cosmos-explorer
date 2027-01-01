@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#08090d"><meta name="description" content="QZ Cosmos Explorer — O infinito começa com um olhar.">
   <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg">
-  <link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="stylesheet" href="styles.css?v=16">
+  <link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="stylesheet" href="styles.css?v=17">
   <title>QZ Cosmos Explorer</title>
 </head>
 <body>
@@ -83,16 +83,39 @@
       <p class="disclaimer">Experiência educativa. As avaliações são qualitativas e baseadas em condições ambientais conhecidas; não representam previsão médica nem tempo exato de sobrevivência. Trajes e habitats só protegem dentro de seus limites operacionais. Em gigantes gasosos, não existe superfície sólida para pouso convencional.</p>
     </section>
     <section id="space" class="page">
-      <div class="page-title"><span class="eyebrow">MISSÕES & SIMULAÇÕES</span><h1>Explore o <em>espaço.</em></h1><p>Entre em experiências interativas e acompanhe exploradores robóticos.</p></div>
-      <a class="mission-card" href="https://eyes.nasa.gov/apps/solar-system/#/home" target="_blank" rel="noopener"><div class="mission-art solar">☉</div><div><span class="eyebrow">NASA EYES</span><h2>Sistema Solar 3D</h2><p>Viaje entre planetas, luas e missões. Explore o passado, presente e futuro.</p><b>INICIAR EXPLORAÇÃO ↗</b></div></a>
-      <a class="mission-card" href="https://eyes.nasa.gov/apps/solar-system/#sc_voyager_1" target="_blank" rel="noopener"><div class="mission-art voyager">⌁</div><div><span class="eyebrow">MISSÃO INTERESTELAR</span><h2>Voyager 1</h2><p>Acompanhe a sonda que viaja para além da heliosfera.</p><b>ACOMPANHAR VOYAGER 1 ↗</b></div></a>
+      <div class="page-title"><span class="eyebrow">FERRAMENTAS INTERATIVAS · QZ COSMOS</span><h1>Laboratório de <em>simuladores.</em></h1><p>Experiências educativas criadas pelo QZ Cosmos para explorar os movimentos e fenômenos do Universo.</p></div>
+
+      <section class="moon-lab panel-section" aria-labelledby="qzMoonTitle">
+        <div class="moon-lab-brand"><span class="moon-lab-mark">QZ</span><div><span class="eyebrow">EXPERIÊNCIA ORIGINAL</span><b>QZ COSMOS · SIMULADOR 001</b><small>Desenvolvido pelo QZ Cosmos — projeto independente, não é uma ferramenta da NASA.</small></div></div>
+        <div class="moon-lab-heading"><span class="eyebrow">ASTRONOMIA INTERATIVA</span><h2 id="qzMoonTitle">Simulador das fases da Lua</h2><p>Altere a idade lunar, escolha uma fase ou informe uma data para observar como a iluminação da Lua muda ao longo do ciclo.</p></div>
+        <div class="moon-lab-visual">
+          <div class="moon-lab-moon-wrap"><canvas id="qzMoonCanvas" width="420" height="420" role="img" aria-label="Representação simulada da Lua mostrando a parte iluminada pelo Sol"></canvas><span id="qzMoonStatus" class="moon-lab-status" aria-live="polite">Carregando fase lunar…</span></div>
+          <div class="moon-lab-orbit" aria-label="Diagrama simplificado da órbita da Lua em torno da Terra">
+            <div class="moon-orbit-ring"></div><div class="moon-earth">TERRA</div><div class="moon-orbit-sun">☼<small>SOL</small></div><div class="moon-orbit-moon"></div><span class="moon-orbit-caption">Esquema ilustrativo · fora de escala</span>
+          </div>
+        </div>
+        <div class="moon-lab-metrics"><div><small>ILUMINAÇÃO VISÍVEL</small><b id="qzMoonIllumination">—</b></div><div><small>IDADE LUNAR</small><b id="qzMoonAgeValue">—</b></div><div><small>FASE ATUAL</small><b id="qzMoonPhase">—</b></div></div>
+        <div class="moon-lab-controls">
+          <div class="moon-lab-control-head"><label for="qzMoonAge">Dias desde a Lua nova</label><output id="qzMoonAgeLabel" for="qzMoonAge">—</output></div>
+          <input id="qzMoonAge" type="range" min="0" max="29.53059" step="0.01" value="0" aria-label="Idade lunar em dias">
+          <div class="moon-lab-range-labels"><span>Lua nova</span><span>Lua cheia</span><span>Lua nova</span></div>
+          <div class="moon-lab-date"><label for="qzMoonDate">Estimar fase para uma data</label><input id="qzMoonDate" type="date"></div>
+          <div class="moon-lab-presets"><span>Ir diretamente para:</span><div><button type="button" data-qz-moon-phase="0">Lua nova</button><button type="button" data-qz-moon-phase="7.38265">Quarto crescente</button><button type="button" data-qz-moon-phase="14.7653">Lua cheia</button><button type="button" data-qz-moon-phase="22.14795">Quarto minguante</button></div></div>
+          <div class="moon-lab-actions"><button id="qzMoonPlay" class="primary" type="button" aria-pressed="false">▶ Animar ciclo</button><button id="qzMoonReset" class="outline" type="button">↺ Voltar ao dia atual</button></div>
+        </div>
+        <div class="moon-lab-explain"><b>O que você está vendo?</b><p>A fase lunar depende da posição relativa entre Sol, Terra e Lua. A porcentagem iluminada representa a fração do disco lunar visível da Terra que recebe luz solar. O ciclo completo dura, em média, 29,53 dias.</p><small>Modelo educativo aproximado. A data é convertida em idade lunar usando um ciclo sinódico médio; não substitui efemérides astronômicas de precisão.</small></div>
+      </section>
+
+      <div class="section-head moon-lab-section-head"><div><span class="eyebrow">OUTRAS EXPERIÊNCIAS</span><h2>Explore também</h2><p>Ferramentas externas de instituições e projetos científicos, identificadas por seus respectivos autores.</p></div></div>
+      <a class="mission-card" href="https://eyes.nasa.gov/apps/solar-system/#/home" target="_blank" rel="noopener"><div class="mission-art solar">☉</div><div><span class="eyebrow">NASA · EYES</span><h2>Sistema Solar 3D</h2><p>Viaje entre planetas, luas e missões. Explore o passado, presente e futuro.</p><b>ABRIR EXPERIÊNCIA EXTERNA ↗</b></div></a>
+      <a class="mission-card" href="https://eyes.nasa.gov/apps/solar-system/#sc_voyager_1" target="_blank" rel="noopener"><div class="mission-art voyager">⌁</div><div><span class="eyebrow">NASA · MISSÃO VOYAGER</span><h2>Voyager 1</h2><p>Acompanhe a sonda que viaja para além da heliosfera.</p><b>ABRIR EXPERIÊNCIA EXTERNA ↗</b></div></a>
       <div class="mini-grid">
-        <a class="mini-card" href="https://eyes.nasa.gov/apps/asteroids/" target="_blank" rel="noopener"><span>☄</span><b>Eyes on Asteroids</b><small>Asteroides próximos da Terra</small><i>↗</i></a>
-        <a class="mini-card" href="https://eyes.nasa.gov/apps/earth/" target="_blank" rel="noopener"><span>🌎</span><b>Eyes on Earth</b><small>Nosso planeta em 3D</small><i>↗</i></a>
-        <a class="mini-card" href="https://eyes.nasa.gov/apps/exo/" target="_blank" rel="noopener"><span>✦</span><b>Eyes on Exoplanets</b><small>Mundos além do Sistema Solar</small><i>↗</i></a>
-        <a class="mini-card" href="https://www.nasa.gov/interactives/" target="_blank" rel="noopener"><span>⌘</span><b>Mais experiências NASA</b><small>Outros simuladores interativos</small><i>↗</i></a>
+        <a class="mini-card" href="https://eyes.nasa.gov/apps/asteroids/" target="_blank" rel="noopener"><span>☄</span><b>Eyes on Asteroids</b><small>NASA · Asteroides próximos da Terra</small><i>↗</i></a>
+        <a class="mini-card" href="https://eyes.nasa.gov/apps/earth/" target="_blank" rel="noopener"><span>🌎</span><b>Eyes on Earth</b><small>NASA · Nosso planeta em 3D</small><i>↗</i></a>
+        <a class="mini-card" href="https://eyes.nasa.gov/apps/exo/" target="_blank" rel="noopener"><span>✦</span><b>Eyes on Exoplanets</b><small>NASA · Mundos além do Sistema Solar</small><i>↗</i></a>
+        <a class="mini-card" href="https://www.nasa.gov/interactives/" target="_blank" rel="noopener"><span>⌘</span><b>Mais experiências NASA</b><small>NASA · Outros simuladores interativos</small><i>↗</i></a>
       </div>
-      <p class="disclaimer">As experiências são serviços oficiais externos da NASA e podem abrir em uma nova aba, dependendo do navegador e do dispositivo.</p>
+      <p class="disclaimer">O simulador das fases da Lua acima é uma criação independente do QZ Cosmos. As experiências externas são de seus respectivos autores; o QZ Cosmos não é afiliado à NASA.</p>
     </section>
 
     <section id="gallery" class="page">
@@ -188,7 +211,7 @@
   <nav class="bottom-nav" aria-label="Navegação principal">
     <a href="#home" data-route="home" class="nav-item active"><span>⌂</span><small>Início</small></a>
     <a href="#sky" data-route="sky" class="nav-item"><span>◒</span><small>Céu</small></a>
-    <a href="#space" data-route="space" class="nav-item"><span>◎</span><small>Espaço</small></a>
+    <a href="#space" data-route="space" class="nav-item"><span>◎</span><small>Simuladores</small></a>
     <a href="#universe" data-route="universe" class="nav-item"><span>✧</span><small>Universo</small></a>
     <a href="#astro" data-route="astro" class="nav-item"><span>⌖</span><small>AstroTour</small></a>
   </nav>
@@ -215,5 +238,6 @@
     <button class="lb-btn lb-next" type="button" aria-label="Próxima foto">›</button>
   </dialog>
   <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js" defer></script>
-  <script src="app.js?v=15" defer></script>
+  <script src="app.js?v=16" defer></script>
+  <script src="moon-simulator.js?v=1" defer></script>
 </body></html>
