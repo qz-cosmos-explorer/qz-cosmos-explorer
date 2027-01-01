@@ -31,6 +31,7 @@
  }
  let referenceDate=new Date();
  let liveMode=true;
+ let ephemerisMode=true;
  let age=lunarAgeAt(referenceDate);
  let animation=null;
  const texture=new Image();
@@ -104,8 +105,11 @@
  }
  function render(){
   age=clamp(Number(ageInput.value)||0,0,period);
-  const fraction=(1-Math.cos(2*Math.PI*age/period))/2;
-  const illumination=Math.round(fraction*100),phase=phaseName(age);
+  let fraction=(1-Math.cos(2*Math.PI*age/period))/2;
+  if(ephemerisMode&&window.Astronomy&&typeof Astronomy.Illumination==='function'&&Astronomy.Body){
+   try{fraction=Astronomy.Illumination(Astronomy.Body.Moon,referenceDate).phase_fraction;}catch(_){/* mantém a estimativa geométrica */}
+  }
+  const illumination=Math.round(clamp(fraction,0,1)*100),phase=phaseName(age);
   ageValue.textContent=age.toFixed(2).replace('.',',')+' dias';
   ageLabel.textContent=age.toFixed(2).replace('.',',')+' dias desde a Lua nova';
   illuminationValue.textContent=illumination+'%';
@@ -120,25 +124,25 @@
   if(button){button.textContent='▶ Animar ciclo';button.setAttribute('aria-pressed','false');}
  }
  ageInput.addEventListener('input',()=>{
-  liveMode=false;stopAnimation();render();
+  liveMode=false;ephemerisMode=false;stopAnimation();render();
  });
  dateInput.addEventListener('change',()=>{
   if(!dateInput.value)return;
-  stopAnimation();liveMode=false;
+  stopAnimation();liveMode=false;ephemerisMode=true;
   const [year,month,day]=dateInput.value.split('-').map(Number);
   referenceDate=new Date(year,month-1,day,12,0,0,0);
   age=lunarAgeAt(referenceDate);
   ageInput.value=age.toFixed(2);render();
  });
  document.querySelectorAll('[data-qz-moon-phase]').forEach(button=>button.addEventListener('click',()=>{
-  liveMode=false;stopAnimation();ageInput.value=Number(button.dataset.qzMoonPhase);render();
+  liveMode=false;ephemerisMode=false;stopAnimation();ageInput.value=Number(button.dataset.qzMoonPhase);render();
  }));
  document.getElementById('qzMoonReset')?.addEventListener('click',()=>{
   stopAnimation();
   // Lê o relógio do dispositivo no momento do clique, incluindo hora, minuto,
   // segundo e fuso local. Não reutiliza a data/hora do carregamento da página.
   referenceDate=new Date();
-  liveMode=true;
+  liveMode=true;ephemerisMode=true;
   age=lunarAgeAt(referenceDate);
   ageInput.value=age.toFixed(2);
   dateInput.value=localDateString(referenceDate);
@@ -146,7 +150,7 @@
  });
  document.getElementById('qzMoonPlay')?.addEventListener('click',()=>{
   if(animation!==null){stopAnimation();return;}
-  liveMode=false;
+  liveMode=false;ephemerisMode=false;
   const button=document.getElementById('qzMoonPlay');button.textContent='Ⅱ Pausar ciclo';button.setAttribute('aria-pressed','true');
   let last=0;
   const step=timestamp=>{
