@@ -129,7 +129,8 @@
   illuminationValue.textContent=illumination+'%';
   phaseValue.textContent=phase;
   status.textContent=phase+' · '+illumination+'% iluminada'+(liveMode?' · Agora: '+localDateTimeString(referenceDate):'');
-  drawMoon(age);\n  updateOrbit(age);
+  drawMoon(age);
+  updateOrbit(age);
   ageInput.setAttribute('aria-valuetext',ageValue.textContent);
  }
  function stopAnimation(){
