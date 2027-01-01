@@ -111,7 +111,7 @@
   const cx=box.width/2,cy=box.height/2;
   // Lua nova fica na direção do Sol; a cheia fica no lado oposto.
   // O marcador percorre a órbita usando exatamente a idade lunar do simulador.
-  const radius=Math.min(77.5,box.width/2-24,box.height/2-25);
+  const radius=Math.min(95,box.height/2-27,box.width/2-24);
   const angle=(2*Math.PI*a/period);
   marker.style.left=(cx+Math.cos(angle)*radius)+'px';
   marker.style.top=(cy-Math.sin(angle)*radius)+'px';
